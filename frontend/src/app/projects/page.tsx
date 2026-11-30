@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { codeProjects } from "@/data";
 import FadeIn from "@/components/FadeIn";
 import { GithubIcon } from "@/components/icons";
@@ -18,9 +17,11 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main id="main" tabIndex={-1} className="shell projects-page">
-      <Link href="/" className="back-link"><ArrowLeft size={16} aria-hidden="true" /> На главную</Link>
-      <h1>Проекты</h1>
+    <main id="main" tabIndex={-1} className="shell interior-page">
+      <div className="page-heading">
+        <h1 className="display-title">Проекты<span className="text-accent">.</span></h1>
+        <p>Сайты в работе и открытые репозитории.</p>
+      </div>
 
       <section aria-labelledby="live-projects-title" className="projects-page-section">
         <FadeIn className="section-heading">

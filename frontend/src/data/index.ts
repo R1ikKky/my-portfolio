@@ -1,7 +1,9 @@
 export const personalInfo = {
   name: "Руслан",
   role: "Backend-разработчик",
-  bio: "Проектирую API и сервисы на Node.js и NestJS. Подключаю интеграции, выстраиваю работу с данными и довожу проекты до запуска.",
+  bio: "Делаю API, интеграции и веб-сервисы на Node.js и NestJS. Беру проекты от схемы данных до запуска.",
+  email: "ruslan.tomchuk.g@gmail.com",
+  portrait: null as string | null,
   github: "https://github.com/R1ikKky",
   telegram: "https://t.me/Nester2553",
   vk: "https://vk.com/russtik01",
@@ -12,19 +14,19 @@ export const techGroups = [
   {
     id: "api",
     title: "Сервисы и API",
-    description: "Бизнес-логика, API и интеграции между сервисами.",
+    description: "Проектирую REST и gRPC API на NestJS, подключаю внешние сервисы и выстраиваю бизнес-логику.",
     items: ["Node.js", "NestJS", "TypeScript", "JavaScript", "REST", "gRPC"],
   },
   {
     id: "data",
     title: "Данные и очереди",
-    description: "Хранение данных, кэширование и обработка событий.",
+    description: "Работаю с PostgreSQL и Redis, настраиваю кэширование и обработку событий через очереди.",
     items: ["PostgreSQL", "Redis", "Kafka", "RabbitMQ"],
   },
   {
     id: "delivery",
     title: "Интерфейсы и запуск",
-    description: "Веб-интерфейсы и развёртывание приложений.",
+    description: "Собираю веб-интерфейсы на React и Next.js, упаковываю сервисы в Docker и готовлю запуск.",
     items: ["React", "Next.js", "Tailwind CSS", "Docker", "Git"],
   },
 ] as const;

@@ -8,6 +8,7 @@ export default {
       fontFamily: {
         sans: ["Inter Variable", "Arial", "sans-serif"],
         mono: ["JetBrains Mono Variable", "Consolas", "monospace"],
+        serif: ["Lora Variable", "Georgia", "serif"],
       },
       colors: {
         background: "rgb(var(--background) / <alpha-value>)",

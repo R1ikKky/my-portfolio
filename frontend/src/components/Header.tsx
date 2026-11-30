@@ -1,33 +1,33 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Terminal } from "lucide-react";
-import { personalInfo } from "@/data";
-import { GithubIcon } from "./icons";
 import ThemeToggle from "./ThemeToggle";
-import { Button } from "./ui/button";
+
+const links = [
+  { href: "/", label: "Главная" },
+  { href: "/projects", label: "Проекты" },
+  { href: "/contact", label: "Контакты" },
+];
 
 export default function Header() {
+  const pathname = usePathname();
+
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link href="/" className="wordmark" aria-label="ruslan. На главную">
-          <span className="wordmark-icon" aria-hidden="true"><Terminal size={18} /></span>
-          <span>ruslan<span className="text-accent">.</span></span>
-        </Link>
-
         <nav className="header-nav" aria-label="Основное меню">
-          <Link href="/projects">Проекты</Link>
-          <Link href="/#stack" className="hidden sm:inline-flex">Стек</Link>
-          <Link href="/#contact">Контакты</Link>
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+              {href === "/" && (
+                <span className="nav-mark" aria-hidden="true"><Terminal size={15} /></span>
+              )}
+              {label}
+            </Link>
+          ))}
         </nav>
-
-        <div className="header-actions">
-          <Button variant="ghost" size="icon" className="hidden sm:inline-flex" asChild>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Руслана">
-              <GithubIcon size={17} />
-            </a>
-          </Button>
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
       </div>
     </header>
   );

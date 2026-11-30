@@ -1,8 +1,7 @@
 import { Braces, Database, Layers3 } from "lucide-react";
 import { techGroups } from "@/data";
-import FadeIn from "./FadeIn";
 import { Badge } from "./ui/badge";
-import { Card } from "./ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 
 const techIcons = {
   api: Braces,
@@ -12,39 +11,47 @@ const techIcons = {
 
 export default function TechStack() {
   return (
-    <section id="stack" className="content-section shell" aria-labelledby="stack-title">
-      <div className="stack-layout">
-        <FadeIn className="section-heading">
-          <div>
-            <p className="section-label">Стек</p>
-            <h2 id="stack-title">Что могу взять на себя</h2>
-            <p>От схемы данных и бизнес-логики до рабочего сервиса, который можно развернуть.</p>
-          </div>
-        </FadeIn>
+    <section id="stack" className="profile shell" aria-labelledby="profile-title">
+      <h2 id="profile-title" className="sr-only">Задачи и стек</h2>
+      <Tabs defaultValue="work">
+        <TabsList aria-label="Задачи и стек">
+          <TabsTrigger value="work"><Braces size={16} aria-hidden="true" /> Чем занимаюсь</TabsTrigger>
+          <TabsTrigger value="stack"><Layers3 size={16} aria-hidden="true" /> Стек</TabsTrigger>
+        </TabsList>
 
-        <div className="stack-grid">
-          {techGroups.map(({ id, title, description, items }, index) => {
-            const Icon = techIcons[id];
+        <TabsContent value="work" className="profile-panel">
+          <ul className="profile-timeline">
+            {techGroups.map(({ id, title, description }) => {
+              const Icon = techIcons[id];
 
-            return (
-              <FadeIn key={id} delay={index * 70}>
-                <Card className="stack-card">
-                  <span className="channel-icon" aria-hidden="true"><Icon size={20} /></span>
-                  <div className="stack-card-copy">
+              return (
+                <li key={id} className="profile-row">
+                  <span className="channel-icon" aria-hidden="true"><Icon size={17} /></span>
+                  <div>
                     <h3>{title}</h3>
                     <p>{description}</p>
-                    <ul className="tag-list" aria-label="Технологии">
-                      {items.map((item) => (
-                        <li key={item}><Badge variant="outline">{item}</Badge></li>
-                      ))}
-                    </ul>
                   </div>
-                </Card>
-              </FadeIn>
-            );
-          })}
-        </div>
-      </div>
+                </li>
+              );
+            })}
+          </ul>
+        </TabsContent>
+
+        <TabsContent value="stack" className="profile-panel">
+          <div className="profile-stack">
+            {techGroups.map(({ id, title, items }) => (
+              <div key={id} className="profile-stack-row">
+                <h3>{title}</h3>
+                <ul className="tag-list" aria-label={title}>
+                  {items.map((item) => (
+                    <li key={item}><Badge variant="outline">{item}</Badge></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }

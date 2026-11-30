@@ -5,6 +5,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/lora";
 import "./globals.css";
 
 const title = "Руслан · Backend-разработчик";

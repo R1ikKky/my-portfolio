@@ -14,16 +14,12 @@ export function ProjectCard({ project }: { project: LiveProject }) {
   return (
     <Card className="project-card" aria-labelledby={titleId}>
       <div className="project-preview">
-        <div className="preview-bar" aria-hidden="true">
-          <span className="preview-dots"><i /><i /><i /></span>
-          <span>{project.domain}</span>
-        </div>
         <div className="preview-image">
           <Image
             src={project.image}
             alt=""
             fill
-            sizes="(max-width: 719px) 92vw, (max-width: 1280px) 47vw, 570px"
+            sizes="(max-width: 639px) 90vw, (max-width: 1040px) 44vw, 450px"
             className="object-cover object-top"
           />
         </div>
@@ -37,16 +33,19 @@ export function ProjectCard({ project }: { project: LiveProject }) {
           </Badge>
         </div>
         <p id={descriptionId}>{project.description}</p>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-describedby={descriptionId}
-          className="project-visit group"
-        >
-          Открыть сайт <span className="sr-only">{project.name}</span>
-          <ArrowUpRight size={16} className="arrow-out" aria-hidden="true" />
-        </a>
+        <div className="project-card-meta">
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-describedby={descriptionId}
+            className="project-visit group"
+          >
+            Открыть сайт <span className="sr-only">{project.name}</span>
+            <ArrowUpRight size={16} className="arrow-out" aria-hidden="true" />
+          </a>
+          <span className="project-domain">{project.domain}</span>
+        </div>
       </div>
     </Card>
   );
@@ -72,7 +71,7 @@ export default function Projects() {
           <h2 id="projects-title">Избранные проекты</h2>
           <p>Оба сайта обновляются каждый день.</p>
         </div>
-        <Button asChild variant="outline" className="group self-start sm:self-end">
+        <Button asChild variant="ghost" className="group section-link">
           <Link href="/projects">
             Все проекты <ArrowRight size={16} className="arrow-right" aria-hidden="true" />
           </Link>
