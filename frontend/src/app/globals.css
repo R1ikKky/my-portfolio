@@ -93,11 +93,26 @@ a:focus-visible {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(30px, 5.4vw, 78px);
-  padding-block: clamp(68px, 6.2vw, 92px) clamp(76px, 6.7vw, 100px);
+  gap: clamp(20px, 4.5vw, 65px);
+  padding-block: clamp(74px, 8vw, 116px) clamp(72px, 7.4vw, 106px);
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgb(var(--accent) / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.09) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse at 22% 50%, rgb(0 0 0 / 0.8), transparent 62%);
 }
 
 .hero-status {
@@ -117,20 +132,20 @@ a:focus-visible {
 
 .hero-title {
   margin-top: clamp(17px, 2vw, 29px);
-}
-
-.hero-name {
-  display: block;
   margin-left: -0.055em;
-  font-size: clamp(4.5rem, 8.5vw, 8rem);
+  font-size: clamp(4.5rem, 10.4vw, 9.75rem);
   font-weight: 790;
   line-height: 0.96;
   letter-spacing: -0.07em;
 }
 
+.hero-content {
+  padding-inline-start: clamp(20px, 3.5vw, 52px);
+  border-inline-start: 1px solid rgb(var(--border));
+}
+
 .hero-role {
-  @apply block text-accent;
-  margin-top: 0.53em;
+  @apply text-accent;
   font-size: clamp(1.42rem, 3.1vw, 2.85rem);
   font-weight: 650;
   line-height: 1.1;
@@ -145,66 +160,6 @@ a:focus-visible {
 
 .hero-actions {
   @apply mt-7 flex flex-wrap gap-2.5 sm:gap-3;
-}
-
-.hero-frame {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1.14;
-  width: 100%;
-  min-width: 0;
-  border: 1px solid rgb(76 139 103 / 0.57);
-  border-radius: clamp(16px, 2vw, 27px);
-  background: #08130e;
-  box-shadow:
-    0 20px 65px -35px rgb(30 119 66 / 0.52),
-    0 0 0 6px rgb(var(--accent) / 0.04);
-}
-
-.hero-frame-screen {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-}
-
-.hero-frame-screen::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-image:
-    linear-gradient(rgb(150 246 179 / 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(150 246 179 / 0.13) 1px, transparent 1px);
-  background-size: 30px 30px;
-  mask-image: radial-gradient(ellipse at center, transparent 41%, rgb(0 0 0 / 0.8) 100%);
-  box-shadow: inset 0 0 120px rgb(0 0 0 / 0.1);
-  pointer-events: none;
-}
-
-.hero-image-layer {
-  position: absolute;
-  inset: -4%;
-}
-
-.hero-image {
-  object-fit: cover;
-}
-
-.hero-corners {
-  --corner: rgb(150 246 179 / 0.6);
-  position: absolute;
-  inset: 14px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--corner), var(--corner)) top left / 13px 1px,
-    linear-gradient(var(--corner), var(--corner)) top left / 1px 13px,
-    linear-gradient(var(--corner), var(--corner)) top right / 13px 1px,
-    linear-gradient(var(--corner), var(--corner)) top right / 1px 13px,
-    linear-gradient(var(--corner), var(--corner)) bottom left / 13px 1px,
-    linear-gradient(var(--corner), var(--corner)) bottom left / 1px 13px,
-    linear-gradient(var(--corner), var(--corner)) bottom right / 13px 1px,
-    linear-gradient(var(--corner), var(--corner)) bottom right / 1px 13px;
-  background-repeat: no-repeat;
 }
 
 .content-section {
@@ -497,12 +452,17 @@ a.contact-link:hover,
   }
 
   .hero {
-    gap: 33px;
-    padding-block: 48px 53px;
+    gap: 20px;
+    padding-block: 48px 54px;
   }
 
-  .hero-name {
+  .hero-title {
     font-size: clamp(3.85rem, 15vw, 6.3rem);
+  }
+
+  .hero-content {
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 
   .hero-role {
@@ -515,18 +475,6 @@ a.contact-link:hover,
 
   .hero-actions {
     margin-top: 23px;
-  }
-
-  .hero-frame {
-    aspect-ratio: 1.19;
-  }
-
-  .hero-image-layer {
-    inset: -2.5%;
-  }
-
-  .hero-corners {
-    inset: 11px;
   }
 }
 
@@ -576,15 +524,15 @@ a.contact-link:hover,
     scroll-behavior: smooth;
   }
 
-  .hero-copy > *,
-  .hero-frame {
+  .hero-identity > *,
+  .hero-content > * {
     animation: arrive 650ms var(--ease-out) both;
   }
 
   .hero-title { animation-delay: 60ms; }
-  .hero-description { animation-delay: 120ms; }
-  .hero-actions { animation-delay: 170ms; }
-  .hero-frame { animation-delay: 90ms; }
+  .hero-role { animation-delay: 105ms; }
+  .hero-description { animation-delay: 145ms; }
+  .hero-actions { animation-delay: 185ms; }
 
   .status-dot:not(.status-dot-static)::after {
     position: absolute;
@@ -618,11 +566,6 @@ a.contact-link:hover,
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .hero-image-layer {
-    transform: translate(var(--pointer-x, 0px), var(--pointer-y, 0px));
-    transition: transform 310ms var(--ease-out);
-  }
-
   .preview-image img {
     transition: transform 550ms var(--ease-out);
   }

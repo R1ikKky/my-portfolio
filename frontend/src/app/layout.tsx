@@ -3,7 +3,6 @@ import { ThemeProvider } from "next-themes";
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { siteOrigin } from "@/lib/site";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
@@ -13,7 +12,6 @@ const description =
   "Портфолио backend-разработчика. Node.js, NestJS, API и веб-сервисы на фрилансе.";
 
 export const metadata: Metadata = {
-  metadataBase: siteOrigin ? new URL(siteOrigin) : undefined,
   title: { default: title, template: "%s · Руслан" },
   description,
   openGraph: {
@@ -22,18 +20,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     siteName: title,
-    images: siteOrigin ? [{
-      url: "/images/social-card.jpg",
-      width: 1200,
-      height: 630,
-      alt: title,
-    }] : undefined,
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title,
     description,
-    images: siteOrigin ? ["/images/social-card.jpg"] : undefined,
   },
 };
 

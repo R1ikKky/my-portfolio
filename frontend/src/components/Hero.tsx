@@ -1,22 +1,23 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import { personalInfo } from "@/data";
-import { HeroFrame } from "./HeroFrame";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 
 export default function Hero() {
   return (
     <section id="about" className="hero shell" aria-labelledby="hero-title">
-      <div className="hero-copy">
+      <div className="hero-identity">
         <Badge variant="status" className="hero-status">
           <span className="status-dot" aria-hidden="true" />
           Открыт к проектам
         </Badge>
         <h1 className="hero-title" id="hero-title">
-          <span className="hero-name">{personalInfo.name}<span className="text-accent">.</span></span>
-          <span className="hero-role">{personalInfo.role}</span>
+          {personalInfo.name}<span className="text-accent">.</span>
         </h1>
+      </div>
+
+      <div className="hero-content">
+        <p className="hero-role">{personalInfo.role}</p>
         <p className="hero-description">{personalInfo.bio}</p>
         <div className="hero-actions">
           <Button asChild size="lg" className="group">
@@ -31,17 +32,6 @@ export default function Hero() {
           </Button>
         </div>
       </div>
-
-      <HeroFrame>
-        <Image
-          src="/images/compute-stack.webp"
-          alt=""
-          fill
-          preload
-          sizes="(max-width: 719px) 90vw, (max-width: 1230px) 43vw, 490px"
-          className="hero-image"
-        />
-      </HeroFrame>
     </section>
   );
 }
