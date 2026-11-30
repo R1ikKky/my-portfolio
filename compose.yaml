@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        SITE_URL: "${SITE_URL:-}"
+    ports:
+      - "${PORTFOLIO_HOST:-127.0.0.1}:${PORTFOLIO_PORT:-3000}:3000"
+    init: true
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

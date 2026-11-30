@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.git
+.vercel
+.env*
+.npmrc
+*.pem
+*.key
+*.tsbuildinfo
+next-env.d.ts
+*.log
