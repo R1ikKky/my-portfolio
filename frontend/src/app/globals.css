@@ -307,8 +307,7 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.project-card-copy > p,
-.code-card > p {
+.project-card-copy > p {
   @apply text-sm leading-relaxed text-muted-foreground;
 }
 
@@ -338,14 +337,6 @@ a:focus-visible {
   @apply font-mono text-xs text-muted-foreground;
 }
 
-.code-card {
-  @apply flex h-full flex-col items-start gap-4 p-5;
-}
-
-.code-card .tag-list {
-  @apply flex-1;
-}
-
 .interior-page {
   padding-block: clamp(42px, 6.4vw, 81px) clamp(61px, 8vw, 110px);
 }
@@ -356,10 +347,6 @@ a:focus-visible {
 
 .page-heading p a {
   @apply rounded-sm font-medium text-accent underline decoration-accent/50 underline-offset-4 hover:decoration-accent;
-}
-
-.projects-page-section + .projects-page-section {
-  margin-top: clamp(38px, 5.4vw, 69px);
 }
 
 .contact-layout {

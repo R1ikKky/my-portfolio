@@ -31,22 +31,13 @@ export const techGroups = [
   },
 ] as const;
 
-type Project = {
+export type LiveProject = {
   id: string;
   name: string;
   description: string;
-};
-
-export type LiveProject = Project & {
   domain: string;
   url: string;
   image: string;
-};
-
-export type CodeProject = Project & {
-  tech: string[];
-  github: string;
-  inProgress?: boolean;
 };
 
 export const liveProjects: LiveProject[] = [
@@ -67,25 +58,5 @@ export const liveProjects: LiveProject[] = [
     image: "/images/lace-beat.webp",
     description:
       "Интернет-магазин кроссовок с каталогом, подборками моделей и ценами по размерам.",
-  },
-];
-
-export const codeProjects: CodeProject[] = [
-  {
-    id: "hp-chat-backend",
-    name: "hp-chat-backend",
-    description:
-      "Бэкенд чата с денежными переводами внутри переписки. Сервис пользователей, JWT-авторизация, очереди, загрузка файлов в S3 и документация API в Swagger.",
-    tech: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "TypeORM"],
-    github: "https://github.com/R1ikKky/hp-chat-backend",
-  },
-  {
-    id: "intelligent-ai-search",
-    name: "intelligent-ai-search",
-    description:
-      "Поиск по закупкам с учётом опечаток, синонимов и смысловой близости. Результаты ранжируются с учётом контекста запроса.",
-    tech: ["AI", "Search"],
-    github: "https://github.com/R1ikKky/intelligent-ai-search",
-    inProgress: true,
   },
 ];
