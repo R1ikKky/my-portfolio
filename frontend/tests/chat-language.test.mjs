@@ -3,45 +3,41 @@ import test from "node:test";
 
 const endpoint = new URL("/api/chat", process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3000");
 
-async function ask(question, locale, previous = []) {
+async function ask(question, locale, context = {}) {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, locale, previous }),
+    body: JSON.stringify({ question, locale, ...context }),
   });
   assert.equal(response.status, 200);
   return { language: response.headers.get("content-language"), ...await response.json() };
 }
 
-test("a visitor can switch languages while the page and chat history stay in place", async () => {
-  const salary = "какая у тебя вилка?";
-  const terms = await ask("а какие условия работы хочешь?", "en", [salary]);
-  assert.equal(terms.language, "ru");
-  assert.match(terms.answer, /удал[её]н/i);
-  assert.match(terms.answer, /250\s*000.+на руки/);
-  assert.match(terms.links[0].label, /Руслан/);
+test("colloquial age questions and a language switch within the same conversation", async () => {
+  const question = "а сколько ему там лет";
+  const { language, answer } = await ask(question, "en");
+  assert.equal(language, "ru");
+  assert.match(answer, /22|двадцать два/i);
+  assert.match(answer, /[а-яё]/i);
 
-  const age = await ask("А сколько Руслану лет", "en", ["сколько лет в разработке?"]);
-  assert.equal(age.language, "ru");
-  assert.equal(age.answer, "Руслану 22 года.");
-  assert.deepEqual(age.links, []);
-
-  const english = await ask("How old is he?", "ru", [salary, "А сколько Руслану лет"]);
+  const english = await ask("And how would you say that in English?", "ru", { history: [{ question, answer }] });
   assert.equal(english.language, "en");
-  assert.equal(english.answer, "Ruslan is 22 years old.");
+  assert.match(english.answer, /22|twenty.two/i);
+  assert.match(english.answer, /years|Ruslan|he is/i);
 });
 
-test("age, experience and freelance terms remain distinct", async () => {
-  const experience = await ask("а сколько лет у него опыта?", "en", ["сколько ему лет?"]);
-  assert.match(experience.answer, /опыт/i);
-  assert.doesNotMatch(experience.answer, /22/);
-  const terms = await ask("а условия по фрилансу?", "en", ["какая зарплата?"]);
-  assert.match(terms.answer, /задачу|бюджет/i);
-  assert.doesNotMatch(terms.answer, /250/);
+test("a visitor can refer to an example introduced by the assistant", async () => {
+  const history = [{
+    question: "дай два примера инженерных задач Руслана",
+    answer: "первый — поиск по учебным материалам. второй — выгрузка большого XLSX-отчёта в фоне.",
+  }];
+  const reply = await ask("а во втором куда в итоге попадал файл и как его получал клиент?", "en", { history });
+  assert.match(reply.answer, /S3/i);
+  assert.match(reply.answer, /почт|email|письм/i);
 });
 
-test("language-neutral follow-ups use recent visitor language, then page language", async () => {
-  assert.equal((await ask("B2?", "ru", ["какая вилка?", "Does he speak English?"])).language, "en");
-  assert.equal((await ask("B2?", "en", ["как у него с английским?", "API?"])).language, "ru");
-  assert.equal((await ask("B2?", "en")).language, "en");
+test("legacy question-only history still works for a language-neutral follow-up", async () => {
+  const result = await ask("B2?", "ru", { previous: ["Does he speak English?"] });
+  assert.equal(result.language, "en");
+  assert.match(result.answer, /B2\s*\+/i);
 });

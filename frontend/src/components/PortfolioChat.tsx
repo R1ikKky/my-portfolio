@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { personalInfo } from "@/data";
 import type { Messages } from "@/i18n/server";
 import type { Locale } from "@/i18n/settings";
-import { readEventData, streamType, type ChatEvent, type ChatReply } from "@/lib/chat/stream";
+import { historyAnswerLimit, historyLimit, readEventData, streamType, type ChatEvent, type ChatReply, type ChatTurn } from "@/lib/chat/stream";
 import { Button } from "./ui/button";
 import "./portfolio-chat.css";
 
@@ -64,7 +64,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
     const question = text.trim();
     if (!question || question.length > 600 || request.current) return;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 30000);
+    const timer = window.setTimeout(() => controller.abort(), 40000);
     request.current = controller;
     followLatest.current = true;
     setFailed(false);
@@ -77,10 +77,16 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
     }
     const replyId = ++sequence.current;
     try {
-      const previous = history.filter(m => m.role === "user").slice(-2).map(m => m.text);
+      const recent: ChatTurn[] = [];
+      for (const [index, message] of history.entries()) {
+        const answer = history[index + 1];
+        if (message.role === "user" && answer?.role === "assistant") {
+          recent.push({ question: message.text, answer: answer.text.slice(0, historyAnswerLimit) });
+        }
+      }
       const response = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: streamType },
-        body: JSON.stringify({ locale, question, previous }), signal: controller.signal,
+        body: JSON.stringify({ locale, question, history: recent.slice(-historyLimit) }), signal: controller.signal,
       });
       let received = "";
       const language = response.headers.get("content-language") ?? undefined;

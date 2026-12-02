@@ -17,18 +17,7 @@
     "error": "couldn’t get a reply.",
     "retry": "try again",
     "human": "message Ruslan",
-    "you": "you",
-    "unknown": "i don’t have that detail on file. Ruslan can give you a precise answer. i can help with his stack, work preferences and project terms.",
-    "experience": "Ruslan has over four years of backend experience. he worked on a corporate LMS at e.queo and on messaging and analytics services at data heroes.",
-    "stack": "Ruslan’s core stack is node.js and nestjs. his projects have used postgres, mongoDB, redis, kafka and rabbitMQ.",
-    "contact": "reach Ruslan on telegram or by email. the contact page also lists VK, discord and other ways to get in touch.",
-    "contactsLink": "all contacts",
-    "projectsLink": "view projects",
-    "experienceLink": "work and achievements",
-    "identity": "i’m J.A.R.V.I.S., Ruslan’s personal assistant. i can brief you on his work, stack and terms. i leave the negotiations to Ruslan.",
-    "thanks": "always at your service.",
-    "smallTalk": "all systems are running smoothly. do you have a role in mind for Ruslan, or a project to discuss?",
-    "achievements": "two highlights from e.queo. Ruslan built a RAG assistant that answers questions with references to training materials. he also automated provisioning of separate postgres schemas for over 500 companies."
+    "you": "you"
   },
   "nav": {
     "home": "home",

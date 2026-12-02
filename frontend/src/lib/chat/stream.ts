@@ -1,6 +1,9 @@
 import { EventSourceParserStream } from "eventsource-parser/stream";
 
 export const streamType = "text/event-stream";
+export type ChatTurn = { question: string; answer: string };
+export const historyLimit = 4;
+export const historyAnswerLimit = 3200;
 export type ChatReply = { answer: string; links: { href: string; label: string }[] };
 export type ChatEvent = { type: "text"; text: string } | { type: "unavailable" } | ({ type: "done" } & ChatReply);
 

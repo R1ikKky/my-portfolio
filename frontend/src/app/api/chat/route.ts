@@ -1,60 +1,15 @@
-import { setTimeout as delay } from "node:timers/promises";
 import { isLocale } from "@/i18n/settings";
-import { localTopics, makeReply } from "@/lib/chat/answers";
-import { cloudReply, translatedReply, usesProfile } from "@/lib/chat/cloud";
+import { replyEvents } from "@/lib/chat/cloud";
 import { replyLanguage } from "@/lib/chat/language";
-import { streamType, type ChatEvent, type ChatReply } from "@/lib/chat/stream";
+import { historyAnswerLimit, historyLimit, streamType, type ChatTurn } from "@/lib/chat/stream";
 
 const reply = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store", Vary: "Accept" } });
 
-async function* replyEvents(language: string, question: string, previous: string[], signal: AbortSignal, streaming: boolean): AsyncGenerator<ChatEvent> {
-  let answer: ChatReply | undefined;
-  let published = false;
-  if (!isLocale(language)) {
-    try {
-      answer = await translatedReply(language, question, previous, signal);
-    } catch {
-      signal.throwIfAborted();
-      yield { type: "unavailable" };
-      return;
-    }
-  } else {
-    const local = localTopics(question, previous);
-    const cloud = usesProfile(local) ? undefined : cloudReply(language, question, previous, signal);
-    try {
-      if (cloud) {
-        let next = await cloud.next();
-        while (!next.done) {
-          published = true;
-          if (streaming) yield { type: "text", text: next.value };
-          next = await cloud.next();
-        }
-        answer = next.value;
-      }
-    } catch {
-      // Quota, network, or incomplete model output: finish with the grounded profile reply.
-      signal.throwIfAborted();
-    } finally {
-      await cloud?.return(undefined);
-    }
-    answer ??= makeReply(language, local);
-  }
-  if (streaming && !published) {
-    // Profile answers are ready immediately. Reveal them in short word groups.
-    const groups = answer.answer.match(/(?:\S+\s*){1,3}/gu) ?? [];
-    for (const [index, text] of groups.entries()) {
-      if (index) await delay(42, undefined, { signal });
-      yield { type: "text", text };
-    }
-  }
-  yield { type: "done", ...answer };
-}
-
-function streamReply(language: string, question: string, previous: string[], requestSignal: AbortSignal) {
+function streamReply(language: string, question: string, history: ChatTurn[], previous: string[], requestSignal: AbortSignal) {
   const connection = new AbortController();
   const signal = AbortSignal.any([requestSignal, connection.signal]);
-  const events = replyEvents(language, question, previous, signal, true);
+  const events = replyEvents(language, question, history, previous, signal);
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
@@ -92,7 +47,7 @@ async function readQuestion(request: Request) {
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;
-      if (length > 12_288) {
+      if (length > 65_536) {
         await reader.cancel();
         return;
       }
@@ -106,19 +61,27 @@ async function readQuestion(request: Request) {
   }
 }
 
+function validTurn(value: unknown): value is ChatTurn {
+  return typeof value === "object" && value !== null &&
+    "question" in value && typeof value.question === "string" && value.question.length > 0 && value.question.length <= 600 &&
+    "answer" in value && typeof value.answer === "string" && value.answer.length > 0 && value.answer.length <= historyAnswerLimit;
+}
+
 export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.startsWith("application/json")) return reply({}, 415);
   if (request.headers.get("sec-fetch-site") === "cross-site") return reply({}, 403);
   const body = await readQuestion(request);
   if (!body || !isLocale(body.locale) || typeof body.question !== "string" ||
-      !body.question.trim() || body.question.length > 600 || !Array.isArray(body.previous) ||
-      body.previous.length > 2 || !body.previous.every((q: unknown) => typeof q === "string" && q.length <= 600)) return reply({}, 400);
+      !body.question.trim() || body.question.length > 600) return reply({}, 400);
+  const { history = [], previous = [] } = body;
+  if (!Array.isArray(history) || history.length > historyLimit || !history.every(validTurn) ||
+      !Array.isArray(previous) || previous.length > 2 || !previous.every(q => typeof q === "string" && q.length <= 600)) return reply({}, 400);
   const question = body.question.trim();
-  const language = replyLanguage(question, body.previous, body.locale);
+  const language = replyLanguage(question, history.length ? history.map(turn => turn.question) : previous, body.locale);
   if (request.headers.get("accept")?.includes(streamType)) {
-    return streamReply(language, question, body.previous, request.signal);
+    return streamReply(language, question, history, previous, request.signal);
   }
-  for await (const event of replyEvents(language, question, body.previous, request.signal, false)) {
+  for await (const event of replyEvents(language, question, history, previous, request.signal)) {
     if (event.type === "unavailable") return reply({}, 503);
     if (event.type === "done") {
       const response = reply({ answer: event.answer, links: event.links });

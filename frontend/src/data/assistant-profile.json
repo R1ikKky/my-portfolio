@@ -1,22 +1,15 @@
 {
-  "ru": {
-    "age": "Руслану 22 года.",
-    "salary": "Руслан рассматривает удалённые вакансии от 250 000 ₽ в месяц на руки.",
-    "work": "Руслан рассматривает удалённую работу. если у вас есть вакансия, пришлите задачи команды и условия — он обсудит их с вами напрямую.",
-    "freelance": "Руслан берёт заказы на ботов, парсеры, мини-приложения для telegram, сайты под ключ и лендинги. может и доработать существующий сайт. что именно нужно сделать?",
-    "rates": "общего минимального бюджета у Руслана нет. для оценки достаточно описать задачу, желаемый результат и сроки.",
-    "botRate": "для небольшого бота нижний ориентир — 5 000 ₽, если объём работы это позволяет. какие действия должен выполнять бот и с чем его нужно связать?",
-    "availability": "Руслан уже может брать заказы. пришлите задачу и желаемую дату запуска — он подтвердит сроки для вашего проекта.",
-    "english": "у Руслана английский B2+. при необходимости он может провести созвон на английском."
+  "name": "Ruslan / Руслан",
+  "ageYears": 22,
+  "employment": {
+    "format": "remote",
+    "minimumMonthlySalary": { "amount": 250000, "currency": "RUB", "basis": "after tax, take-home" }
   },
-  "en": {
-    "age": "Ruslan is 22 years old.",
-    "salary": "Ruslan considers remote roles starting at ₽250,000 per month after tax.",
-    "work": "Ruslan is looking for remote work. send the team’s responsibilities and terms, and he can discuss the role with you directly.",
-    "freelance": "Ruslan builds bots, web scrapers, telegram mini apps, turnkey websites and landing pages. he also improves existing sites. what do you have in mind?",
-    "rates": "Ruslan has no minimum project budget. to get an estimate, send the scope, the outcome you need and your timeline.",
-    "botRate": "a small bot starts at ₽5,000 when the scope fits. what should the bot do, and which systems does it need to talk to?",
-    "availability": "Ruslan can take on freelance projects now. send the brief and your target launch date so he can confirm the timing.",
-    "english": "Ruslan’s english is B2+. he can join calls in english when needed."
-  }
+  "freelance": {
+    "acceptingOrdersNow": true,
+    "services": ["bots", "web scrapers", "Telegram mini apps", "turnkey websites", "landing pages", "improvements to existing sites"],
+    "generalMinimumBudget": null,
+    "pricing": "No universal minimum. A small bot can start at 5000 RUB only when the scope fits. A specific quote needs a description of the work."
+  },
+  "english": { "level": "B2+", "calls": "Can join calls in English when needed." }
 }
