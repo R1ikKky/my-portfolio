@@ -1,0 +1,81 @@
+{
+  "employers": {
+    "equeo": {
+      "product": "Corporate learning platform used by over 500 companies at the time. Ruslan worked on the LMS core: courses, learning paths, progress, notifications and HR integrations. Mandatory course launches at retailers with 50,000+ employees produced bursts of traffic.",
+      "additionalTools": ["TypeScript", "TypeORM", "Mongoose", "Redis", "MinIO (S3)", "Socket.IO"],
+      "contribution": "Designed modules with the team, owned database schemas, SQL, ORM queries and migrations, integrated 1C ZUP, SAP HR, Active Directory and custom HR APIs. Reviewed code and onboarded new developers.",
+      "achievements": [
+        {
+          "title": "PostgreSQL tenant isolation",
+          "case": "Moved customer data from shared tables filtered by tenant ID to a schema per company, with shared reference data. Passed validated tenant context through NestJS using AsyncLocalStorage and selected the schema for ORM queries. Automated provisioning, migrations and seed data in CI so a new customer could be set up in minutes. Wrote tooling to apply and track migrations across existing schemas."
+        },
+        {
+          "title": "Learning assistant with verifiable sources",
+          "case": "Employees needed answers buried in long manuals. Content updates in RabbitMQ triggered indexing: chunks of 500–1,000 tokens with 100-token overlap, OpenAI text-embedding-3-small, and HNSW in pgvector. Reused the team's existing PostgreSQL operations. Retrieved the five closest passages within the employee's company and passed them to GPT-4o-mini. Employees saw a streamed answer over WebSocket with links to the original lessons. Cached embeddings, limited requests per user in Redis and tracked token use per tenant. Staff could look up a procedure during a shift, shortening mandatory training."
+        },
+        {
+          "title": "Event-driven points, badges and leaderboards",
+          "case": "Implemented a NestJS gamification service consuming course and test events via RabbitMQ. HR administrators could change award rules without a deployment. PostgreSQL held rules, transactions and the award audit trail with an outbox. MongoDB served denormalized employee profiles and hourly leaderboard snapshots. Deduplicating event IDs prevented repeated awards. Turning off gamification left the core LMS running."
+        },
+        {
+          "title": "HR analytics dashboard performance",
+          "case": "A large retailer's dashboard took 3–5 seconds and some requests timed out. Used auto_explain, pgBadger and EXPLAIN (ANALYZE, BUFFERS) on staging to identify expensive plans. Added a compound tenant/course/completion-date index, replaced repeated per-department counts with a grouped CTE and join, and switched deep pages from OFFSET to keyset pagination. Nightly concurrent refreshes of materialized views served the heaviest aggregates. Timeouts disappeared and database load fell."
+        },
+        {
+          "title": "Isolated failures in HR and CRM integrations",
+          "case": "A slow external HR system could occupy shared connections and delay other companies' syncs. Introduced a circuit breaker per tenant and provider, with state shared across replicas via Redis and a half-open recovery probe. Retried transient failures with backoff and jitter, respected Retry-After, and monitored breaker state and latency in Grafana. A provider outage paused only that customer's integration and sync resumed automatically after recovery."
+        },
+        {
+          "title": "Gradual feature releases by tenant",
+          "case": "Built NestJS feature flags targeting a company, a role or a percentage of its users. PostgreSQL recorded rules and their change history. Redis served frequent reads and RabbitMQ invalidated changed flags. The team could roll out a module to one or two pilot customers, watch metrics and then expand access."
+        },
+        {
+          "title": "One scheduler for assignments, reminders and certificates",
+          "case": "Replaced scattered cron jobs with a BullMQ scheduler backed by Redis. Services supplied a due time for reminders, closing overdue assignments or sending a certificate. Delayed jobs, backoff, a dead-letter queue and deduplication by job ID made failures recoverable and kept services from scheduling the same action twice."
+        }
+      ],
+      "mobileApi": "Contributed Apollo GraphQL schemas and resolvers for the mobile BFF: employee dashboard, assigned courses, gamification profile and notifications feed. The resolvers aggregated internal REST/gRPC calls to reduce mobile round trips and overfetching. Investigated N+1 calls for courses and badges.",
+      "careerMove": "The company was considering a move toward Python as its ML work grew. Ruslan wanted to deepen his Node.js expertise and agreed on the transition with his lead."
+    },
+    "dataheroes": {
+      "product": "B2B SaaS used by about 1,500 beauty and wellness salons at the time. It imported CRM visit histories, segmented customers by activity and return visits, sent personalized campaigns and gave owners revenue, retention and staff analytics.",
+      "additionalTools": ["TypeScript", "TypeORM", "MongoDB", "Mongoose", "WhatsApp Business API", "MinIO (S3)"],
+      "contribution": "Built and maintained NestJS microservices and external integrations. Designed data models and migrations, optimized SQL and ORM queries, tested integrations and documented APIs.",
+      "achievements": [
+        {
+          "title": "High-volume WhatsApp delivery without duplicate messages",
+          "case": "Parallel campaigns peaked at tens of thousands of outgoing messages per minute across the service. Put delivery through Kafka and respected the provider's quota for each sending number using Redis counters. Used backoff with jitter for transient failures, a dead-letter queue for exhausted retries and a campaign/customer key for deduplication. Monitored queue depth, consumer lag and provider errors per number in Grafana. Holiday campaigns stopped producing duplicate reminders and sender blocks."
+        },
+        {
+          "title": "Reusable adapters for salon CRMs",
+          "case": "Normalized clients, visits, staff and services from YCLIENTS, amoCRM and 1C behind one interface. Initial imports used batches and saved cursors so large histories could resume after a failure. Incoming webhooks were recorded in an inbox and deduplicated by event ID. Tested with fixtures and provider sandboxes. Adding ProfSalon later required a new adapter while segmentation, messaging and analytics could reuse the existing model."
+        },
+        {
+          "title": "Large XLSX exports with reliable progress updates",
+          "case": "Synchronous exports used to time out for salon chains. Returned a job ID immediately and streamed database rows through an ExcelJS worker into S3, keeping memory bounded. A Transactional Outbox recorded the job status and its event together, with Kafka carrying progress to the dashboard. Finished files were retained for 30 days and customers received a signed download link by email, even after closing the dashboard."
+        },
+        {
+          "title": "Subscription billing and recovery from failed payments",
+          "case": "Integrated recurring YooKassa payments for monthly and annual plans after a 14-day trial. Implemented subscription states, idempotent payment webhooks, prorated upgrades, downgrades at period end and refunds. A failed renewal opened a three-day grace period with daily retries and full access. After suspension customers could still update their card in the dashboard while campaigns and CRM syncs paused."
+        },
+        {
+          "title": "Redis caching for the API gateway",
+          "case": "Implemented cache-aside for plan catalogs, message templates and salon settings. Kafka change events invalidated stale Redis entries. Reads reaching PostgreSQL for these frequently requested data fell by about an order of magnitude and hot dashboard endpoints became faster."
+        },
+        {
+          "title": "Typo-tolerant customer lookup in milliseconds",
+          "case": "Salon staff often had only a partial phone number, email or misspelled name. Added PostgreSQL pg_trgm similarity search with a GIN index across those fields. On large salon databases, lookups fell from seconds to a few milliseconds. The per-salon dataset fit PostgreSQL, avoiding a separate Elasticsearch service."
+        }
+      ],
+      "cryptoPayments": "On the subscription project the team also integrated USDT (TRC20) for customers who could not pay by card. The backend issued invoices and deposit addresses, observed transfers through TronGrid and TronWeb, and waited for confirmation before publishing a Kafka event for subscriptions, notifications and analytics. The work integrated the existing token. The team did not write custom smart contracts.",
+      "careerMove": "The product entered a maintenance phase. Ruslan and his lead discussed moving on so he could tackle new engineering challenges."
+    }
+  },
+  "workingPractices": {
+    "collaboration": "Worked in two-week Scrum sprints with a tech lead, two other backend developers, frontend engineers, QA, a designer, DevOps, PM and product owner. Refined and estimated work together using planning poker, discussed blockers at daily stand-ups and reviewed merge requests. Used Jira for tasks, Confluence and Swagger/OpenAPI for documentation, Figma and Miro for design discussions.",
+    "deliveryAndTesting": "Used feature branches and GitLab merge requests, resolved conflicts with colleagues and promoted reviewed work through dev and staging. Wrote unit and integration tests with Jest and Supertest. QA exercised APIs in Postman and checked flows with the frontend on staging. GitLab CI built Docker images for Kubernetes. DevOps and the lead managed infrastructure and production releases. Used Grafana and Prometheus for observability.",
+    "learningFromAMissedEstimate": "Underestimated an integration and the API changed several times, forcing frontend rework. Since then Ruslan initiates a discussion with frontend engineers during planning to agree on endpoints, response shapes and edge cases before implementation.",
+    "productionIncident": "Recognized a sawtooth memory graph with repeated Kubernetes pod restarts. Traced the growth to pending HTTP requests to a failing downstream service and added an explicit timeout with error propagation.",
+    "technicalInterests": "The corporate learning assistant was a particularly rewarding project because it combined backend architecture, retrieval quality, AI costs and streaming UX. In personal projects Ruslan had already used the OpenAI and Anthropic APIs, experimented with OpenClaw and automated workflows through Telegram bots."
+  }
+}

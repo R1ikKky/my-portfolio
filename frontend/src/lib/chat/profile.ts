@@ -1,7 +1,8 @@
-import { achievements, liveProjects, personalInfo, workHistory } from "@/data";
+import { liveProjects, personalInfo, workHistory } from "@/data";
 import preferences from "@/data/assistant-profile.json";
 import { getMessages } from "@/i18n/server";
 import { isLocale } from "@/i18n/settings";
+import career from "./career.json";
 
 export function publicProfile(language: string) {
   const { hero, experience, projects } = getMessages(isLocale(language) ? language : "en");
@@ -10,11 +11,10 @@ export function publicProfile(language: string) {
     role: hero.role,
     bio: hero.bio,
     work: workHistory.map(({ id, start, end, stack }) => ({
-      ...experience.jobs[id], start, end, stack,
+      company: experience.jobs[id].company, role: experience.jobs[id].role,
+      start, end, stack, ...career.employers[id],
     })),
-    achievements: achievements.map(({ id, company }) => ({
-      ...experience.cases[id], company: experience.jobs[company].company,
-    })),
+    workingPractices: career.workingPractices,
     projects: liveProjects.map(({ id, name, url }) => ({
       name, url, status: projects.status, description: projects.descriptions[id],
     })),
