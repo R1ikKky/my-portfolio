@@ -10,6 +10,7 @@ import { Mail, Terminal } from "lucide-react";
 import { personalInfo } from "@/data";
 import { GithubIcon } from "./icons";
 import { Button } from "./ui/button";
+import { ToolHint, TooltipProvider } from "./ui/tooltip";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -40,28 +41,39 @@ export default function Header({ locale, nav, name }: { locale: Locale; nav: Mes
             </Link>
           ))}
         </nav>
-        <div className="header-tools">
-          <Button asChild size="icon" variant="ghost" className="header-social">
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label={nav.github}><GithubIcon size={17} /></a>
-          </Button>
-          <Button asChild size="icon" variant="ghost" className="header-social">
-            <a href={"mailto:" + personalInfo.email} aria-label={nav.mail}><Mail size={17} aria-hidden="true" /></a>
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="language-toggle"
-            aria-label={target.code + " · " + target.name + " · " + nav.language}
-            aria-disabled={pending}
-            title={target.name}
-            onClick={() => {
-              if (!pending) startTransition(() => changeLanguage(nextLocale));
-            }}
-          >
-            <span lang={nextLocale}>{target.code}</span>
-          </Button>
-          <ThemeToggle label={nav.theme} />
-        </div>
+        <TooltipProvider delayDuration={350}>
+          <div className="header-tools">
+            <ToolHint label={nav.github}>
+              <Button asChild size="icon" variant="ghost" className="header-social">
+                <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label={nav.github}>
+                  <GithubIcon size={18} />
+                </a>
+              </Button>
+            </ToolHint>
+            <ToolHint label={nav.mail}>
+              <Button asChild size="icon" variant="ghost" className="header-social">
+                <a href={"mailto:" + personalInfo.email} aria-label={nav.mail}>
+                  <Mail size={18} aria-hidden="true" />
+                </a>
+              </Button>
+            </ToolHint>
+            <ToolHint label={nav.language + " · " + target.name}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="language-toggle"
+                aria-label={target.code + " · " + target.name + " · " + nav.language}
+                aria-disabled={pending}
+                onClick={() => {
+                  if (!pending) startTransition(() => changeLanguage(nextLocale));
+                }}
+              >
+                <span lang={nextLocale}>{target.code}</span>
+              </Button>
+            </ToolHint>
+            <ThemeToggle label={nav.theme} />
+          </div>
+        </TooltipProvider>
       </div>
     </header>
   );

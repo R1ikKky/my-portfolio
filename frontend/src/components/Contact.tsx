@@ -23,21 +23,23 @@ export function ContactChannels({ copy, className }: { copy: ContactCopy; classN
       {contactLinks.map(({ key, handle, href, Icon }, index) => {
         const external = href.startsWith("https://");
         return (
-          <FadeIn as="li" key={key} delay={Math.min(index, 3) * 35}>
-            <a
-              href={href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              className="contact-link group"
-            >
-              <span className="channel-icon" aria-hidden="true"><Icon size={17} /></span>
-              <span className="contact-channel">
-                <strong>{copy.labels[key]}</strong>
-                {handle && <span>{handle}</span>}
-              </span>
-              <ArrowUpRight size={15} className="contact-arrow arrow-out" aria-hidden="true" />
-            </a>
-          </FadeIn>
+          <li key={key}>
+            <FadeIn delay={Math.min(index, 3) * 35}>
+              <a
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                className="contact-link group"
+              >
+                <span className="channel-icon" aria-hidden="true"><Icon size={17} /></span>
+                <span className="contact-channel">
+                  <strong>{copy.labels[key]}</strong>
+                  {handle && <span>{handle}</span>}
+                </span>
+                <ArrowUpRight size={15} className="contact-arrow arrow-out" aria-hidden="true" />
+              </a>
+            </FadeIn>
+          </li>
         );
       })}
     </ul>
