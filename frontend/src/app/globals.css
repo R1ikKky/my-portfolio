@@ -136,7 +136,7 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1fr) clamp(220px, 28vw, 292px);
   align-items: center;
   column-gap: clamp(24px, 6vw, 88px);
-  padding-block: clamp(46px, 5.2vw, 75px) clamp(44px, 5vw, 68px);
+  padding-block: clamp(38px, 4.5vw, 65px) clamp(32px, 4vw, 56px);
 }
 
 .hero-role {
@@ -177,64 +177,56 @@ a:focus-visible {
 }
 
 .portrait-stage {
-  @apply relative isolate grid place-items-center;
-}
-
-.portrait-stage::before {
-  position: absolute;
-  z-index: -1;
-  inset: -10px -2px;
-  content: "";
-  background: radial-gradient(circle, rgb(var(--accent) / 0.32) 1px, transparent 1.3px) 0 0 / 10px 10px;
-  mask-image: radial-gradient(ellipse at center, black 42%, transparent 77%);
-}
-
-.portrait-print {
-  width: min(81%, 232px);
-  padding: 7px 7px 0;
-  background: #e6e5d9;
-  border: 1px solid #eeeee4;
-  border-radius: 5px;
-  box-shadow: 0 10px 22px -10px rgb(3 9 10 / 0.5);
-  transform: rotate(3deg);
+  @apply w-full justify-self-end;
+  max-width: 200px;
 }
 
 .profile-portrait {
-  @apply relative overflow-hidden;
-  aspect-ratio: 1.08;
-  border-radius: 2px;
-  background: #afc2a3;
+  @apply relative aspect-square overflow-hidden rounded-xl border border-border bg-muted;
 }
 
 .profile-portrait img {
   object-fit: cover;
-  object-position: center 51%;
+  object-position: center 50%;
 }
 
-.portrait-print figcaption {
-  @apply flex items-center justify-center gap-2 text-center font-mono font-medium;
-  min-height: 34px;
-  font-size: 0.69rem;
-  color: #284335;
+.portrait-stage figcaption {
+  @apply mt-2.5 flex items-center justify-center gap-2 text-center font-mono text-[0.69rem] text-muted-foreground;
 }
 
-.portrait-print .status-dot {
-  background: #33794e;
-  box-shadow: 0 0 0 3px rgb(51 121 78 / 0.12);
+.portrait-stage .status-dot {
+  @apply text-accent;
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.1);
 }
+
+.experience { padding-bottom: clamp(32px, 5vw, 58px); }
 
 .tabs-list {
-  @apply inline-flex max-w-full items-center gap-0.5 rounded-xl border border-border bg-muted/55 p-0.5;
+  @apply relative isolate grid grid-cols-2 rounded-[10px] border border-border/80 bg-muted p-1;
+}
+
+.tabs-list::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border: 1px solid rgb(var(--border));
+  border-radius: 6px;
+  background: rgb(var(--background));
+  box-shadow: 0 1px 3px rgb(4 12 16 / 0.15);
+  pointer-events: none;
+}
+
+.tabs-list:has(.tabs-trigger:last-child[data-state="active"])::before {
+  transform: translateX(100%);
 }
 
 .tabs-trigger {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-[9px] border border-transparent px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground;
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-2 text-sm font-medium text-muted-foreground;
 }
 
-.tabs-trigger[data-state="active"] {
-  @apply border-border bg-card text-foreground shadow-sm;
-}
-
+.tabs-trigger[data-state="active"] { @apply text-foreground; }
 .tabs-trigger[data-state="active"] svg { @apply text-accent; }
 
 .tabs-trigger:focus-visible,
@@ -248,35 +240,59 @@ a:focus-visible {
   display: none;
 }
 
-.profile-panel {
-  @apply rounded-2xl border border-border bg-card;
-  padding: clamp(19px, 3vw, 29px);
+.experience-panel {
+  @apply mt-2 rounded-xl border border-border bg-card/35;
+  padding: clamp(18px, 3.2vw, 34px);
 }
 
-.profile-timeline, .profile-stack {
-  @apply grid grid-cols-3 gap-5;
+.timeline {
+  --marker: 44px;
+  --interval: clamp(19px, 2.5vw, 29px);
 }
 
-.profile-row, .profile-stack-row {
-  @apply min-w-0;
+.timeline-entry {
+  @apply relative grid min-w-0 items-start;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  column-gap: clamp(12px, 2.3vw, 23px);
 }
 
-.profile-row + .profile-row, .profile-stack-row + .profile-stack-row {
-  @apply border-l border-border pl-5;
+.timeline-entry + .timeline-entry { margin-top: var(--interval); }
+
+.timeline-entry:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--marker);
+  bottom: calc(0px - var(--interval));
+  left: calc(var(--marker) / 2);
+  width: 1px;
+  background: rgb(var(--border));
 }
+
+.timeline-mark {
+  @apply relative grid shrink-0 place-items-center rounded-full border border-border bg-muted text-accent;
+  width: var(--marker);
+  height: var(--marker);
+}
+
+.company-mark { @apply font-sans text-base font-semibold tracking-tight; }
+.company-mark[data-company="eQ"] { color: #224d42; background: #c6e8d8; }
+.company-mark[data-company="DH"] { color: #3b3f69; background: #dee0f4; }
+
+.entry-meta { @apply mb-1 font-mono text-xs leading-normal text-muted-foreground; }
+.timeline-entry h3 { @apply text-base font-semibold leading-snug tracking-tight sm:text-lg; }
+.entry-role { @apply mt-0.5 text-sm text-muted-foreground; }
+.job-details {
+  @apply mt-2.5 list-disc space-y-1 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-accent;
+  max-width: 78ch;
+}
+.job-stack { @apply mt-3 flex flex-wrap gap-1.5; }
+.job-stack [data-slot="badge"] { @apply rounded-md px-2 py-0.5 text-[0.68rem]; }
+.achievements { --marker: 36px; --interval: 20px; }
+.entry-result { @apply mt-1 max-w-[75ch] text-sm leading-relaxed text-muted-foreground; }
 
 .channel-icon {
   @apply grid size-9 shrink-0 place-items-center rounded-[10px] border border-border bg-muted/60 text-accent;
 }
-
-.profile-row .channel-icon { @apply mb-4; }
-
-.profile-row h3, .profile-stack-row h3 {
-  @apply text-base font-semibold leading-tight tracking-tight;
-}
-
-.profile-row p { @apply mt-2 text-sm leading-relaxed text-muted-foreground; }
-.tag-list { @apply mt-4 flex flex-wrap gap-1.5; }
 
 .content-section {
   @apply border-t border-border;
@@ -573,8 +589,6 @@ a.contact-link:hover {
   .header-tools .header-social { display: none; }
   .header-tools > button { border: 0; margin: 0; border-radius: 10px; }
   .contact-invite { grid-template-columns: 0.72fr 1fr; gap: 20px; }
-  .profile-timeline, .profile-stack { gap: 14px; }
-  .profile-row + .profile-row, .profile-stack-row + .profile-stack-row { padding-left: 14px; }
 }
 
 @media (max-width: 639px) {
@@ -584,13 +598,9 @@ a.contact-link:hover {
     @apply size-11 shrink-0 rounded-full border border-border p-0;
   }
   .section-link-label { @apply sr-only; }
-  .profile-timeline, .profile-stack { grid-template-columns: 1fr; gap: 15px; }
-  .profile-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
-  .profile-row .channel-icon { margin-bottom: 0; }
-  .profile-row + .profile-row, .profile-stack-row + .profile-stack-row {
-    border-left: none; padding-left: 0; padding-top: 15px; border-top: 1px solid rgb(var(--border));
-  }
-  .tag-list { margin-top: 10px; }
+  .timeline { --marker: 34px; }
+  .company-mark { font-size: 0.83rem; }
+  .achievements { --marker: 30px; }
   .contact-invite { grid-template-columns: 1fr; }
   .contact-invite .section-heading { flex-direction: row; align-items: center; }
 }
@@ -611,10 +621,7 @@ a.contact-link:hover {
   .hero-title { grid-area: 2 / 1; align-self: start; font-size: clamp(2rem, 7.7vw, 2.8rem); }
   .hero-title em { display: inline-block; }
   .portrait-stage { grid-area: 1 / 2 / span 2; }
-  .portrait-print { width: 96%; padding: 4px 4px 0; }
-  .profile-portrait { aspect-ratio: 0.95; }
-  .portrait-print figcaption { min-height: 26px; gap: 5px; font: 550 0.65rem / 1.2 "Inter Variable", sans-serif; }
-  .portrait-print .status-dot { width: 4px; height: 4px; }
+  .portrait-stage figcaption { margin-top: 7px; gap: 5px; font: 500 0.65rem / 1.25 "Inter Variable", sans-serif; }
   .hero-description, .hero-actions { grid-column: 1 / -1; }
   .hero-description { margin-top: 22px; }
   .hero-actions { margin-top: 18px; }
@@ -625,12 +632,6 @@ a.contact-link:hover {
 
 @media (max-width: 540px) {
   .home-contact-list .contact-channel { display: flex; flex-direction: column; }
-}
-
-@media (max-width: 420px) {
-  .profile .section-heading { align-items: start; flex-direction: column; }
-  .tabs-list { width: 100%; }
-  .tabs-trigger { flex: 1; }
 }
 
 @media (max-width: 375px) {
@@ -654,10 +655,27 @@ a.contact-link:hover {
   .portrait-stage { animation-delay: 90ms; }
 
   .tabs-content[data-state="active"] {
-    animation: arrive 260ms var(--ease-out) both;
+    animation: feedback-appear 165ms var(--ease-out) both;
   }
 
-  .portrait-print { transition: transform 260ms var(--ease-out); }
+  .tabs-list::before { transition: transform 180ms var(--ease-out); }
+
+  [data-slot="button"], .header-nav a, .tabs-trigger, .contact-link, .site-brand .nav-mark {
+    transition: color 140ms, background-color 140ms, border-color 140ms, box-shadow 140ms, scale 120ms;
+  }
+
+  [data-slot="button"]:active, .header-nav a:active, .tabs-trigger:active, .site-brand:active .nav-mark {
+    scale: 0.97;
+  }
+
+  .contact-link:active { scale: 0.99; }
+  .header-tools > button svg { animation: icon-appear 180ms var(--ease-out); }
+  .contact-draft, .form-feedback:not(:empty), .copy-feedback:not(:empty), .copy-button .lucide-check {
+    animation: feedback-appear 160ms var(--ease-out);
+  }
+  .form-control { transition: border-color 140ms, box-shadow 140ms; }
+  .form-control:focus-visible { border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / 0.12); }
+  .header-nav a[aria-current="page"]::before { animation: feedback-appear 150ms var(--ease-out); }
 
   .reveal[data-reveal="waiting"]:not(:focus-within) {
     opacity: 0;
@@ -682,7 +700,10 @@ a.contact-link:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .portrait-stage:hover .portrait-print { transform: rotate(0deg); }
+  .site-brand:hover .nav-mark, .contact-link:hover .channel-icon { background-color: rgb(var(--accent) / 0.12); }
+  .contact-link .channel-icon { transition: background-color 150ms; }
+  .tabs-trigger:hover { color: rgb(var(--foreground)); }
+  .project-card:has(.project-visit:active) { scale: 0.995; }
   .project-card:has(.project-visit:hover) { transform: translateY(-3px); }
 
   .preview-image img {
@@ -707,4 +728,14 @@ a.contact-link:hover {
 @keyframes arrive {
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes feedback-appear {
+  from { opacity: 0.55; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes icon-appear {
+  from { opacity: 0.6; transform: rotate(-15deg) scale(0.9); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
 }

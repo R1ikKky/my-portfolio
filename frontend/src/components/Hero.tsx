@@ -1,11 +1,12 @@
 import Image from "next/image";
+import portrait from "../../public/images/portrait.webp";
 import { ArrowDownRight } from "lucide-react";
 import { personalInfo } from "@/data";
 import { TelegramIcon } from "./icons";
 import { Button } from "./ui/button";
 
 export default function Hero() {
-  const { name, role, bio, portrait, telegram } = personalInfo;
+  const { name, role, bio, telegram } = personalInfo;
 
   return (
     <section id="about" className="hero shell" aria-labelledby="hero-title">
@@ -29,14 +30,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="portrait-stage">
-        <figure className="portrait-print">
-          <div className="profile-portrait">
-            <Image src={portrait} alt="Портрет Руслана" fill preload sizes="(max-width: 620px) 32vw, 232px" />
-          </div>
-          <figcaption><span className="status-dot" aria-hidden="true" />Открыт к проектам</figcaption>
-        </figure>
-      </div>
+      <figure className="portrait-stage">
+        <div className="profile-portrait">
+          <Image src={portrait} alt="Портрет Руслана" fill preload placeholder="blur" sizes="(max-width: 620px) 32vw, 200px" />
+        </div>
+        <figcaption><span className="status-dot" aria-hidden="true" />Открыт к проектам</figcaption>
+      </figure>
     </section>
   );
 }

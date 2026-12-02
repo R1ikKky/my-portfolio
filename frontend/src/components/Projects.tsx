@@ -70,7 +70,7 @@ export default function Projects() {
     <section id="projects" className="content-section shell" aria-labelledby="projects-title">
       <FadeIn className="section-heading">
         <div>
-          <h2 id="projects-title">Избранные проекты</h2>
+          <h2 id="projects-title">Проекты в работе</h2>
           <p>Оба сайта обновляются каждый день.</p>
         </div>
         <Button asChild variant="ghost" className="group section-link">
