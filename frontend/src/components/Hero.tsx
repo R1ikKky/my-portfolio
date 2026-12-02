@@ -14,7 +14,7 @@ export default function Hero({ copy }: { copy: Messages["hero"] }) {
       <div className="hero-content">
         <p className="hero-role">{role}</p>
         <h1 className="display-title hero-title" id="hero-title">
-          <span>{copy.greeting}</span>{" "}<em>{name}.</em>
+          <span>{copy.greeting}</span>{" "}<span className="hero-name">{name}.</span>
         </h1>
         <p className="hero-description">{bio}</p>
         <div className="hero-actions">

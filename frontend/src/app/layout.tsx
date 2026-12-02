@@ -6,7 +6,6 @@ import { getI18n } from "@/i18n/server";
 import Header from "@/components/Header";
 import PortfolioChat from "@/components/PortfolioChat";
 import "@fontsource-variable/nunito";
-import "@fontsource-variable/nunito/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 

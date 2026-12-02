@@ -95,7 +95,7 @@ a:focus-visible {
 }
 
 .brand-name span,
-.hero-title em {
+.hero-name {
   @apply text-accent;
 }
 
@@ -159,7 +159,7 @@ a:focus-visible {
   background: currentColor;
 }
 
-.hero-title em {
+.hero-name {
   font-weight: 720;
 }
 
@@ -617,7 +617,7 @@ a:focus-visible {
   .hero-role { grid-area: 1 / 1; align-self: end; margin-bottom: 9px; font-size: 0.63rem; gap: 6px; }
   .hero-role::before { width: 12px; }
   .hero-title { grid-area: 2 / 1; align-self: start; font-size: clamp(1.875rem, 8vw, 2.8rem); }
-  .hero-title em { display: inline-block; }
+  .hero-name { display: inline-block; }
   .portrait-stage { grid-area: 1 / 2 / span 2; padding: 4px 4px 0; }
   .portrait-stage figcaption { @apply font-sans font-bold; min-height: 27px; gap: 5px; font-size: 0.69rem; line-height: 1.25; }
   .hero-description, .hero-actions { grid-column: 1 / -1; }

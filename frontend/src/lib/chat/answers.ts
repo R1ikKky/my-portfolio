@@ -12,7 +12,8 @@ const stopWords = new Set("что какой какая какие как его
 
 function features(text: string) {
   const tokens: Record<string, number> = {};
-  for (const word of text.toLowerCase().replaceAll("ё", "е").match(/[\p{L}\p{N}]+/gu) ?? []) {
+  const normalized = text.toLowerCase().replaceAll("ё", "е").replaceAll("j.a.r.v.i.s", "jarvis");
+  for (const word of normalized.match(/[\p{L}\p{N}]+/gu) ?? []) {
     if (word.length < 2 || stopWords.has(word)) continue;
     tokens["word_" + word] = 1;
     if (word.length >= 4) tokens["stem_" + word.slice(0, 4)] = 1;

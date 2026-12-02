@@ -1,11 +1,11 @@
 {
   "chat": {
-    "open": "ask jarvis",
-    "title": "jarvis",
+    "open": "ask J.A.R.V.I.S.",
+    "title": "J.A.R.V.I.S.",
     "close": "close chat",
     "reset": "start over",
     "intro": "at your service.",
-    "lead": "i’m jarvis, ruslan’s assistant. are you hiring, or do you have a project in mind?",
+    "lead": "i’m J.A.R.V.I.S., Ruslan’s assistant. are you hiring, or do you have a project in mind?",
     "suggestions": [
       "what’s his salary range?",
       "what freelance projects does he take on?",
@@ -16,26 +16,26 @@
     "thinking": "checking the brief",
     "error": "couldn’t get a reply.",
     "retry": "try again",
-    "human": "message ruslan",
+    "human": "message Ruslan",
     "you": "you",
-    "unknown": "i don’t have that detail on file. ruslan can give you a precise answer. i can help with his stack, work preferences and project terms.",
-    "experience": "ruslan has over four years of backend experience. he worked on a corporate LMS at e.queo and on messaging and analytics services at data heroes.",
-    "stack": "ruslan’s core stack is node.js and nestjs. his projects have used postgres, mongoDB, redis, kafka and rabbitMQ.",
-    "contact": "reach ruslan on telegram or by email. the contact page also lists VK, discord and other ways to get in touch.",
+    "unknown": "i don’t have that detail on file. Ruslan can give you a precise answer. i can help with his stack, work preferences and project terms.",
+    "experience": "Ruslan has over four years of backend experience. he worked on a corporate LMS at e.queo and on messaging and analytics services at data heroes.",
+    "stack": "Ruslan’s core stack is node.js and nestjs. his projects have used postgres, mongoDB, redis, kafka and rabbitMQ.",
+    "contact": "reach Ruslan on telegram or by email. the contact page also lists VK, discord and other ways to get in touch.",
     "contactsLink": "all contacts",
     "projectsLink": "view projects",
     "experienceLink": "work and achievements",
-    "identity": "i’m jarvis, ruslan’s personal assistant. i can brief you on his work, stack and terms. i leave the negotiations to ruslan.",
+    "identity": "i’m J.A.R.V.I.S., Ruslan’s personal assistant. i can brief you on his work, stack and terms. i leave the negotiations to Ruslan.",
     "thanks": "always at your service.",
-    "achievements": "two highlights from e.queo. ruslan built a RAG assistant that answers questions with references to training materials. he also automated provisioning of separate postgres schemas for over 500 companies."
+    "achievements": "two highlights from e.queo. Ruslan built a RAG assistant that answers questions with references to training materials. he also automated provisioning of separate postgres schemas for over 500 companies."
   },
   "nav": {
     "home": "home",
     "projects": "projects",
     "contact": "contact",
     "menu": "main navigation",
-    "brand": "ruslan — home",
-    "github": "ruslan on github",
+    "brand": "Ruslan — home",
+    "github": "Ruslan on github",
     "mail": "send an email",
     "theme": "switch theme",
     "language": "site language",
@@ -43,13 +43,13 @@
     "back": "back to home"
   },
   "hero": {
-    "name": "ruslan",
+    "name": "Ruslan",
     "role": "backend developer",
     "greeting": "hi, i'm",
     "bio": "i’ve worked with node.js for over four years. i helped build an LMS for hundreds of companies and built a RAG assistant that answers questions using their training materials.",
     "discuss": "discuss a project",
     "projects": "view projects",
-    "portrait": "portrait of ruslan",
+    "portrait": "portrait of Ruslan",
     "available": "open to projects"
   },
   "experience": {
@@ -147,9 +147,9 @@
   },
   "missing": "page not found",
   "meta": {
-    "title": "ruslan · backend developer",
+    "title": "Ruslan · backend developer",
     "description": "backend developer portfolio. APIs, corporate learning and integrations with node.js.",
-    "projects": "eazytrading and lace beat are ruslan’s projects in progress.",
-    "contact": "contact ruslan by email, telegram, VK or discord."
+    "projects": "eazytrading and lace beat are Ruslan’s projects in progress.",
+    "contact": "contact Ruslan by email, telegram, VK or discord."
   }
 }

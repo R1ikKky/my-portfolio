@@ -121,7 +121,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
             </div>}
             <div className="chat-messages" role="log" aria-live="polite" aria-label={copy.title}>
               {messages.map(m => <div key={m.id} className="chat-turn" data-role={m.role}>
-                <span className="sr-only">{m.role === "user" ? copy.you : copy.title}. </span>
+                <span className="sr-only">{m.role === "user" ? copy.you : copy.title} — </span>
                 <p>{m.text}</p>
                 {m.links?.map(link => link.href.startsWith("/") ?
                   <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={13} aria-hidden="true" /></Link> :
