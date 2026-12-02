@@ -1,14 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { getI18n } from "@/i18n/server";
 import Header from "@/components/Header";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/nunito";
+import "@fontsource-variable/nunito/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/lora";
-import "@fontsource-variable/lora/wght-italic.css";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, messages: { meta, hero } } = await getI18n();

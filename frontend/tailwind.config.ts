@@ -6,9 +6,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter Variable", "Arial", "sans-serif"],
+        sans: ["Nunito Variable", "ui-rounded", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono Variable", "Consolas", "monospace"],
-        serif: ["Lora Variable", "Georgia", "serif"],
       },
       colors: {
         background: "rgb(var(--background) / <alpha-value>)",

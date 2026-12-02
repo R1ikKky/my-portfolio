@@ -24,7 +24,7 @@ function ProjectCard({ project, copy }: { project: LiveProject; copy: ProjectCop
               src={project.image}
               alt=""
               fill
-              sizes="(max-width: 639px) 82vw, (max-width: 1080px) 41vw, 432px"
+              sizes="(max-width: 640px) 80vw, (max-width: 1280px) 40vw, 462px"
               className="object-cover object-top"
             />
           </div>

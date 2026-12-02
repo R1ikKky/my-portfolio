@@ -14,7 +14,7 @@ export default function Hero({ copy }: { copy: Messages["hero"] }) {
       <div className="hero-content">
         <p className="hero-role">{role}</p>
         <h1 className="display-title hero-title" id="hero-title">
-          <span className="whitespace-nowrap">{copy.greeting}</span>{" "}<em>{name}.</em>
+          <span>{copy.greeting}</span>{" "}<em>{name}.</em>
         </h1>
         <p className="hero-description">{bio}</p>
         <div className="hero-actions">
@@ -33,7 +33,7 @@ export default function Hero({ copy }: { copy: Messages["hero"] }) {
 
       <figure className="portrait-stage">
         <div className="profile-portrait">
-          <Image src={portrait} alt={copy.portrait} fill preload placeholder="blur" sizes="(max-width: 620px) 32vw, 200px" />
+          <Image src={portrait} alt={copy.portrait} fill preload placeholder="blur" sizes="(max-width: 620px) min(32vw, 155px), (max-width: 830px) 23vw, 200px" />
         </div>
         <figcaption><span className="status-dot" aria-hidden="true" />{copy.available}</figcaption>
       </figure>
