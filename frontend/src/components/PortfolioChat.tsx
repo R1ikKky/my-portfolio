@@ -1,7 +1,8 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUp, ArrowUpRight, BriefcaseBusiness, ChevronRight, Coins, MessagesSquare, Orbit, RotateCcw, Waypoints, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BriefcaseBusiness, ChevronRight, Coins, Maximize2, MessagesSquare, Minimize2, Orbit, RotateCcw, Waypoints, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { personalInfo } from "@/data";
@@ -13,6 +14,7 @@ import "./portfolio-chat.css";
 
 type Message = { role: "user" | "assistant"; text: string; links?: ChatReply["links"]; id: number; language?: string };
 const promptIcons = [Coins, BriefcaseBusiness, Waypoints];
+const ChatMarkdown = dynamic(() => import("./ChatMarkdown"));
 
 async function receiveReply(response: Response, append: (delta: string) => void): Promise<ChatReply> {
   if (!response.ok) throw new Error("Chat request failed");
@@ -28,6 +30,7 @@ async function receiveReply(response: Response, append: (delta: string) => void)
 
 export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [partial, setPartial] = useState<Message | null>(null);
   const [draft, setDraft] = useState("");
@@ -58,7 +61,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
   }, [open]);
   useEffect(() => {
     if (log.current && followLatest.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, partial, open, busy, failed, viewport.height]);
+  }, [messages, partial, open, expanded, busy, failed, viewport.height]);
 
   async function send(text: string, retry = false) {
     const question = text.trim();
@@ -124,7 +127,9 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="chat-backdrop" />
-        <Dialog.Content className="chat-panel" aria-describedby={undefined} style={metrics} onOpenAutoFocus={e => {
+        <Dialog.Content className="chat-panel" data-expanded={expanded || undefined} aria-describedby={undefined} style={metrics} onEscapeKeyDown={e => {
+          if (expanded) { e.preventDefault(); setExpanded(false); }
+        }} onOpenAutoFocus={e => {
           e.preventDefault();
           (window.matchMedia("(pointer: coarse)").matches ? close.current : input.current)?.focus();
         }}>
@@ -136,6 +141,10 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
             {messages.length > 0 && <Button variant="ghost" size="icon" className="chat-icon" onClick={reset} aria-label={copy.reset}>
               <RotateCcw size={16} aria-hidden="true" />
             </Button>}
+            <Button variant="ghost" size="icon" className="chat-icon" onClick={() => setExpanded(value => !value)}
+              aria-label={expanded ? copy.collapse : copy.expand} title={expanded ? copy.collapse : copy.expand}>
+              {expanded ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
+            </Button>
             <Dialog.Close asChild><Button ref={close} variant="ghost" size="icon" className="chat-icon" aria-label={copy.close}><X size={19} aria-hidden="true" /></Button></Dialog.Close>
           </div>
           <div className="chat-scroll" ref={log} onScroll={event => {
@@ -155,7 +164,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
             <div className="chat-messages" role="log" aria-live="polite" aria-busy={busy} aria-label={copy.title}>
               {(partial ? [...messages, partial] : messages).map(m => <div key={m.id} className="chat-turn" lang={m.language} dir="auto" data-role={m.role} data-streaming={m.id === partial?.id || undefined}>
                 <span className="sr-only">{m.role === "user" ? copy.you : copy.title} — </span>
-                <p>{m.text}</p>
+                {m.role === "assistant" ? <ChatMarkdown text={m.text} links={m.links} /> : <p>{m.text}</p>}
                 {m.links?.map(link => link.href.startsWith("/") ?
                   <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={13} aria-hidden="true" /></Link> :
                   <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={13} aria-hidden="true" /></a>)}

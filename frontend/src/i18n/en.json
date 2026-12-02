@@ -3,6 +3,8 @@
     "open": "ask J.A.R.V.I.S.",
     "title": "J.A.R.V.I.S.",
     "close": "close chat",
+    "expand": "expand chat to full screen",
+    "collapse": "return to compact chat",
     "reset": "start over",
     "intro": "at your service.",
     "lead": "i’m J.A.R.V.I.S., Ruslan’s assistant. are you hiring, or do you have a project in mind?",
