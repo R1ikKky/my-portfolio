@@ -15,7 +15,7 @@
         },
         {
           "title": "Event-driven points, badges and leaderboards",
-          "case": "Implemented a NestJS gamification service consuming course and test events via RabbitMQ. HR administrators could change award rules without a deployment. PostgreSQL held rules, transactions and the award audit trail with an outbox. MongoDB served denormalized employee profiles and hourly leaderboard snapshots. Deduplicating event IDs prevented repeated awards. Turning off gamification left the core LMS running."
+          "case": "Implemented a NestJS service to motivate employees to finish mandatory training. HR administrators set the triggering course or test event, qualifying conditions, points, badge and how often a reward could be earned. Rule changes needed no deployment. PostgreSQL recorded each points award, the matching rule and its outbox event together. A RabbitMQ consumer updated denormalized employee profiles in MongoDB for fast mobile reads. Department and company leaderboards were refreshed hourly. Deduplicating event IDs prevented repeated awards. Turning off gamification left the core LMS running."
         },
         {
           "title": "HR analytics dashboard performance",
