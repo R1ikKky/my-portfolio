@@ -65,12 +65,14 @@ export async function* replyEvents(language: string, question: string, history: 
     { role: "user", content: current },
   ];
   try {
+    const model = process.env.CF_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it";
     const response = await fetch("https://api.cloudflare.com/client/v4/accounts/" + process.env.CF_AI_ACCOUNT_ID + "/ai/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: "Bearer " + process.env.CF_AI_TOKEN, "Content-Type": "application/json", Accept: streamType },
       body: JSON.stringify({
-        model: process.env.CF_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it",
-        messages, max_completion_tokens: 800, temperature: 0.3, stream: true,
+        model, messages, max_completion_tokens: 800, temperature: 0.3, stream: true,
+        // Keep the output budget for the visible reply on the default reasoning model.
+        ...(model.startsWith("@cf/google/gemma-4") && { chat_template_kwargs: { enable_thinking: false } }),
       }),
       cache: "no-store", signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
     });
