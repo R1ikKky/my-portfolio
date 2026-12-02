@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUp, ArrowUpRight, Bot, BriefcaseBusiness, ChevronRight, Coins, MessagesSquare, RotateCcw, Waypoints, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BriefcaseBusiness, ChevronRight, Coins, MessagesSquare, Orbit, RotateCcw, Waypoints, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { personalInfo } from "@/data";
@@ -14,7 +14,7 @@ type ReplyLink = { href: string; label: string };
 type Message = { role: "user" | "assistant"; text: string; links?: ReplyLink[]; id: number };
 const promptIcons = [Coins, BriefcaseBusiness, Waypoints];
 
-export default function PortfolioChat({ copy, locale, cloud }: { copy: Messages["chat"]; locale: Locale; cloud: boolean }) {
+export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
@@ -89,20 +89,19 @@ export default function PortfolioChat({ copy, locale, cloud }: { copy: Messages[
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
         <Button className="chat-launcher" aria-label={copy.open}>
-          <Bot size={21} aria-hidden="true" /><span>{copy.open}</span>
+          <Orbit size={21} aria-hidden="true" /><span>{copy.open}</span>
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="chat-backdrop" />
-        <Dialog.Content className="chat-panel" style={metrics} onOpenAutoFocus={e => {
+        <Dialog.Content className="chat-panel" aria-describedby={undefined} style={metrics} onOpenAutoFocus={e => {
           e.preventDefault();
           (window.matchMedia("(pointer: coarse)").matches ? close.current : input.current)?.focus();
         }}>
           <div className="chat-head">
-            <div className="chat-avatar"><Bot size={23} aria-hidden="true" /></div>
+            <div className="chat-avatar"><Orbit size={23} aria-hidden="true" /></div>
             <div className="chat-identity">
               <Dialog.Title>{copy.title}</Dialog.Title>
-              <Dialog.Description>{cloud ? copy.cloud : copy.local}</Dialog.Description>
             </div>
             {messages.length > 0 && <Button variant="ghost" size="icon" className="chat-icon" onClick={reset} aria-label={copy.reset}>
               <RotateCcw size={16} aria-hidden="true" />

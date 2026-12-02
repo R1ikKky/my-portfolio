@@ -1,5 +1,5 @@
 import { NeuralNetwork } from "@nlpjs/neural";
-import { achievements, liveProjects, personalInfo } from "@/data";
+import { liveProjects, personalInfo } from "@/data";
 import preferences from "@/data/assistant-profile.json";
 import { getMessages } from "@/i18n/server";
 import type { Locale } from "@/i18n/settings";
@@ -8,7 +8,7 @@ import examples from "./examples.json";
 export type Topic = keyof typeof examples;
 export const topics = Object.keys(examples) as Topic[];
 
-const stopWords = new Set("что какой какая какие как он ты его ее мне руслан руслана может можно есть для про это ли на по the what is are he his it for does can you how much ruslan".split(" "));
+const stopWords = new Set("что какой какая какие как его ее мне руслан руслана может можно есть для про это ли на по the what is are it for does can how much ruslan".split(" "));
 
 function features(text: string) {
   const tokens: Record<string, number> = {};
@@ -34,25 +34,46 @@ function classify(question: string): Topic {
   return scores[top] > 0.26 && scores[top] - scores[ranked[1]] > 0.05 ? top : "unknown";
 }
 
+function mentionsBot(text: string) {
+  return /(?:^|[^\p{L}])(?:чат[- ]?)?бот(?:а|ов|ы|у|ом|ами)?(?!\p{L})|\b(?:chat)?bots?\b/iu.test(text);
+}
+
+const priceWords = /сколько\s+(?:будет\s+)?стои|стоимост|цен[ауые]|расценк|от какой суммы|обойд[её]тся|поч[её]м|бюджет|\d\s*(?:₽|руб|тыс)|\b(?:costs?|pricing|prices?|fees?|quote|budget)\b/iu;
+const priceFollowUp = /^(?:(?:а|and)\s+)?(?:сколько(?:\s+(?:это\s+)?стоит)?|по деньгам|какая цена|how much(?: exactly| (?:is|for) (?:it|that)| does (?:that|it) cost)?|what would (?:that|it) cost)[\s!?.]*$/iu;
+
+function topicInContext(part: string, earlier?: string): Topic {
+  if (earlier && priceFollowUp.test(part)) {
+    if (mentionsBot(earlier)) return "botRate";
+    const subject = classify(earlier);
+    if (["freelance", "rates", "projects", "availability"].includes(subject)) return "rates";
+    if (subject === "salary" || subject === "work") return "salary";
+  }
+
+  const topic = classify(part);
+  if (mentionsBot(part)) {
+    if (priceWords.test(part)) return "botRate";
+    if (earlier && priceWords.test(earlier) && /^(?:а |как насч[её]т |what about |and )/iu.test(part)) return "botRate";
+    if (["unknown", "botRate", "experience"].includes(topic)) return "freelance";
+  }
+  if (priceWords.test(part) && ["freelance", "botRate", "unknown"].includes(topic)) return "rates";
+  return topic;
+}
+
 export function localTopics(question: string, previous: string[]): Topic[] {
   const earlier = previous.at(-1);
-  if (earlier && /^(а |and )?(сколько|по деньгам|how much|how much exactly)[\s?!.]*$/i.test(question)) {
-    const subject = classify(earlier);
-    if (["freelance", "rates", "projects"].includes(subject)) return ["rates"];
-    if (["salary", "work"].includes(subject)) return ["salary"];
-  }
   const parts = question.split(/[,;?]|\s+(?:и|and|а также)\s+/iu).map(part => part.trim()).filter(Boolean);
-  const matches = [...new Set(parts.map(classify))].filter(topic => topic !== "unknown");
-  return matches.length ? matches.slice(0, 2) : [classify(question)];
+  const matches = [...new Set(parts.map(part => topicInContext(part, earlier)))].filter(topic => topic !== "unknown");
+  const substantive = matches.filter(topic => topic !== "identity" && topic !== "thanks");
+  if (substantive.length) return substantive.slice(0, 2);
+  return matches.length ? matches.slice(0, 1) : [topicInContext(question, earlier)];
 }
 
 export function portfolioFacts(locale: Locale) {
-  const { chat, experience, projects } = getMessages(locale);
-  const cases = achievements.slice(0, 2).map(item => experience.cases[item.id].result);
+  const { chat, projects } = getMessages(locale);
   return {
     ...preferences[locale],
     experience: chat.experience, stack: chat.stack, contact: chat.contact,
-    achievements: cases.join("\n\n"),
+    achievements: chat.achievements, identity: chat.identity, thanks: chat.thanks,
     projects: liveProjects.map(p => p.name + " — " + projects.descriptions[p.id]).join("\n\n"),
     unknown: chat.unknown,
   } satisfies Record<Topic, string>;
@@ -68,12 +89,13 @@ export function makeReply(locale: Locale, selection: Topic[]) {
     experience: { href: "/#experience", label: copy.experienceLink },
   };
   const linksForTopic = (topic: Topic) => {
-    if (topic === "projects" || topic === "contact") return links[topic];
-    if (topic === "experience" || topic === "achievements" || topic === "stack") return links.experience;
-    return links.human;
+    if (topic === "identity" || topic === "thanks") return [];
+    if (topic === "projects" || topic === "contact") return [links[topic]];
+    if (topic === "experience" || topic === "achievements" || topic === "stack") return [links.experience];
+    return [links.human];
   };
   return {
     answer: selection.map(topic => facts[topic]).join("\n\n"),
-    links: [...new Set(selection.map(linksForTopic))],
+    links: [...new Set(selection.flatMap(linksForTopic))],
   };
 }

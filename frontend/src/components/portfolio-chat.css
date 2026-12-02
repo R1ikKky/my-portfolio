@@ -40,7 +40,7 @@
 .chat-avatar { display: grid; flex: none; place-items: center; width: 2.45rem; height: 2.45rem; border: 1px solid rgb(var(--accent) / .32); border-radius: .82rem; color: rgb(var(--accent)); background: rgb(var(--accent) / .09); }
 .chat-identity { flex: 1; min-width: 0; }
 .chat-identity h2 { font-size: 1rem; font-weight: 800; line-height: 1.15; }
-.chat-identity p, .chat-human { color: rgb(var(--muted-foreground)); font-size: .75rem; line-height: 1.4; }
+.chat-human { color: rgb(var(--muted-foreground)); font-size: .75rem; line-height: 1.4; }
 .chat-icon { width: 2.25rem; height: 2.5rem; border-radius: .65rem; }
 .chat-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 1.25rem; }
 .chat-intro-icon { color: rgb(var(--accent)); margin: .25rem 0 .75rem; }

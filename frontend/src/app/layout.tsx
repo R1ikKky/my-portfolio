@@ -5,7 +5,6 @@ import Link from "next/link";
 import { getI18n } from "@/i18n/server";
 import Header from "@/components/Header";
 import PortfolioChat from "@/components/PortfolioChat";
-import { cloudEnabled } from "@/lib/chat/cloud";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/nunito/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono";
@@ -42,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/#about">{nav.back} <ArrowUp size={14} aria-hidden="true" /></Link>
             </div>
           </footer>
-          <PortfolioChat copy={chat} locale={locale} cloud={cloudEnabled()} />
+          <PortfolioChat copy={chat} locale={locale} />
         </ThemeProvider>
       </body>
     </html>

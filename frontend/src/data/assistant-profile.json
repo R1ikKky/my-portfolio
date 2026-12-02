@@ -1,14 +1,20 @@
 {
   "ru": {
-    "salary": "зарплатную вилку лучше обсудить с русланом в telegram. пришлите диапазон по вакансии, валюту и укажите, это сумма до или после налогов.",
-    "work": "профиль руслана — backend на node.js и nestjs. если у вас есть вакансия, пришлите задачи команды, формат работы и условия. график, локацию и дату выхода лучше согласовать напрямую.",
-    "freelance": "руслан открыт к фриланс-заказам. можно обратиться с разработкой API, интеграциями или задачей по базам данных. для первого разговора достаточно описать результат, текущее состояние проекта и желаемый срок.",
-    "rates": "публичной ставки за час или минимального бюджета пока нет. для оценки пришлите руслану объём работы, сроки и ориентир по бюджету в telegram."
+    "salary": "руслан рассматривает удалённые вакансии от 250 000 ₽ в месяц на руки.",
+    "work": "руслан рассматривает удалённую работу. если у вас есть вакансия, пришлите задачи команды и условия — он обсудит их с вами напрямую.",
+    "freelance": "руслан берёт заказы на ботов, парсеры, мини-приложения для telegram, сайты под ключ и лендинги. может и доработать существующий сайт. что именно нужно сделать?",
+    "rates": "общего минимального бюджета у руслана нет. для оценки достаточно описать задачу, желаемый результат и сроки.",
+    "botRate": "для небольшого бота нижний ориентир — 5 000 ₽, если объём работы это позволяет. какие действия должен выполнять бот и с чем его нужно связать?",
+    "availability": "руслан уже может брать заказы. пришлите задачу и желаемую дату запуска — он подтвердит сроки для вашего проекта.",
+    "english": "у руслана английский B2+. при необходимости он может провести созвон на английском."
   },
   "en": {
-    "salary": "discuss the salary range with ruslan on telegram. include the range for the role, the currency, and whether the figure is before or after tax.",
-    "work": "ruslan’s background is backend engineering with node.js and nestjs. for a role, send the team’s responsibilities, working arrangement and terms. confirm location, hours and a start date directly with him.",
-    "freelance": "ruslan is open to freelance projects. his experience includes APIs, integrations and databases. share the outcome you need, what already exists and your target date.",
-    "rates": "ruslan hasn’t published an hourly rate or minimum budget. for an estimate, send the scope, target date and budget to him on telegram."
+    "salary": "ruslan considers remote roles starting at ₽250,000 per month after tax.",
+    "work": "ruslan is looking for remote work. send the team’s responsibilities and terms, and he can discuss the role with you directly.",
+    "freelance": "ruslan builds bots, web scrapers, telegram mini apps, turnkey websites and landing pages. he also improves existing sites. what do you have in mind?",
+    "rates": "ruslan has no minimum project budget. to get an estimate, send the scope, the outcome you need and your timeline.",
+    "botRate": "a small bot starts at ₽5,000 when the scope fits. what should the bot do, and which systems does it need to talk to?",
+    "availability": "ruslan can take on freelance projects now. send the brief and your target launch date so he can confirm the timing.",
+    "english": "ruslan’s english is B2+. he can join calls in english when needed."
   }
 }

@@ -39,12 +39,12 @@ export async function POST(request: Request) {
       body.previous.length > 2 || !body.previous.every((q: unknown) => typeof q === "string" && q.length <= 600)) return reply({}, 400);
   const question = body.question.trim();
   const local = localTopics(question, body.previous);
-  const terms = ["salary", "rates", "freelance", "work"];
-  const hasTerms = local.some(topic => terms.includes(topic));
-  const cloud = hasTerms ? undefined : await cloudReply(body.locale, question, body.previous, request.signal);
+  const profileTopics = ["salary", "rates", "botRate", "freelance", "work", "availability", "english", "identity", "thanks"];
+  const useProfile = local.some(topic => profileTopics.includes(topic));
+  const cloud = useProfile ? undefined : await cloudReply(body.locale, question, body.previous, request.signal);
   const selected = cloud?.topics ?? local;
   const result = makeReply(body.locale, selected);
-  if (cloud?.answer && !selected.includes("unknown") && !selected.some(topic => terms.includes(topic))) {
+  if (cloud?.answer && !selected.includes("unknown") && !selected.some(topic => profileTopics.includes(topic))) {
     result.answer = cloud.answer;
   }
   return reply(result);

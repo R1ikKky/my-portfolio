@@ -1,11 +1,11 @@
 {
   "chat": {
-    "open": "ask about ruslan",
-    "title": "ruslan’s assistant",
+    "open": "ask jarvis",
+    "title": "jarvis",
     "close": "close chat",
     "reset": "start over",
-    "intro": "what would you like to know?",
-    "lead": "ask about working with ruslan, his terms or his projects.",
+    "intro": "at your service.",
+    "lead": "i’m jarvis, ruslan’s assistant. are you hiring, or do you have a project in mind?",
     "suggestions": [
       "what’s his salary range?",
       "what freelance projects does he take on?",
@@ -13,20 +13,21 @@
     ],
     "placeholder": "your question…",
     "send": "send question",
-    "thinking": "finding an answer",
+    "thinking": "checking the brief",
     "error": "couldn’t get a reply.",
     "retry": "try again",
     "human": "message ruslan",
     "you": "you",
-    "local": "from the portfolio",
-    "cloud": "questions processed by cloudflare AI",
-    "unknown": "the portfolio doesn’t cover that detail. i can help with ruslan’s experience, work preferences and projects. you can also ask him directly.",
+    "unknown": "i don’t have that detail on file. ruslan can give you a precise answer. i can help with his stack, work preferences and project terms.",
     "experience": "ruslan has over four years of backend experience. he worked on a corporate LMS at e.queo and on messaging and analytics services at data heroes.",
     "stack": "ruslan’s core stack is node.js and nestjs. his projects have used postgres, mongoDB, redis, kafka and rabbitMQ.",
     "contact": "reach ruslan on telegram or by email. the contact page also lists VK, discord and other ways to get in touch.",
     "contactsLink": "all contacts",
     "projectsLink": "view projects",
-    "experienceLink": "work and achievements"
+    "experienceLink": "work and achievements",
+    "identity": "i’m jarvis, ruslan’s personal assistant. i can brief you on his work, stack and terms. i leave the negotiations to ruslan.",
+    "thanks": "always at your service.",
+    "achievements": "two highlights from e.queo. ruslan built a RAG assistant that answers questions with references to training materials. he also automated provisioning of separate postgres schemas for over 500 companies."
   },
   "nav": {
     "home": "home",
