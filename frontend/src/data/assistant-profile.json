@@ -1,5 +1,6 @@
 {
   "ru": {
+    "age": "Руслану 22 года.",
     "salary": "Руслан рассматривает удалённые вакансии от 250 000 ₽ в месяц на руки.",
     "work": "Руслан рассматривает удалённую работу. если у вас есть вакансия, пришлите задачи команды и условия — он обсудит их с вами напрямую.",
     "freelance": "Руслан берёт заказы на ботов, парсеры, мини-приложения для telegram, сайты под ключ и лендинги. может и доработать существующий сайт. что именно нужно сделать?",
@@ -9,6 +10,7 @@
     "english": "у Руслана английский B2+. при необходимости он может провести созвон на английском."
   },
   "en": {
+    "age": "Ruslan is 22 years old.",
     "salary": "Ruslan considers remote roles starting at ₽250,000 per month after tax.",
     "work": "Ruslan is looking for remote work. send the team’s responsibilities and terms, and he can discuss the role with you directly.",
     "freelance": "Ruslan builds bots, web scrapers, telegram mini apps, turnkey websites and landing pages. he also improves existing sites. what do you have in mind?",

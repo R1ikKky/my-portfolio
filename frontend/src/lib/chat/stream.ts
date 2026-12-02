@@ -2,7 +2,7 @@ import { EventSourceParserStream } from "eventsource-parser/stream";
 
 export const streamType = "text/event-stream";
 export type ChatReply = { answer: string; links: { href: string; label: string }[] };
-export type ChatEvent = { type: "text"; text: string } | ({ type: "done" } & ChatReply);
+export type ChatEvent = { type: "text"; text: string } | { type: "unavailable" } | ({ type: "done" } & ChatReply);
 
 export async function* readEventData(response: Response) {
   if (!response.body) throw new Error("Missing event stream");

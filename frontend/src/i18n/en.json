@@ -27,6 +27,7 @@
     "experienceLink": "work and achievements",
     "identity": "i’m J.A.R.V.I.S., Ruslan’s personal assistant. i can brief you on his work, stack and terms. i leave the negotiations to Ruslan.",
     "thanks": "always at your service.",
+    "smallTalk": "all systems are running smoothly. do you have a role in mind for Ruslan, or a project to discuss?",
     "achievements": "two highlights from e.queo. Ruslan built a RAG assistant that answers questions with references to training materials. he also automated provisioning of separate postgres schemas for over 500 companies."
   },
   "nav": {

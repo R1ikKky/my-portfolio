@@ -1,34 +1,45 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { isLocale, type Locale } from "@/i18n/settings";
+import { isLocale } from "@/i18n/settings";
 import { localTopics, makeReply } from "@/lib/chat/answers";
-import { cloudReply, usesProfile } from "@/lib/chat/cloud";
+import { cloudReply, translatedReply, usesProfile } from "@/lib/chat/cloud";
+import { replyLanguage } from "@/lib/chat/language";
 import { streamType, type ChatEvent, type ChatReply } from "@/lib/chat/stream";
 
 const reply = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store", Vary: "Accept" } });
 
-async function* replyEvents(locale: Locale, question: string, previous: string[], signal: AbortSignal, streaming: boolean): AsyncGenerator<ChatEvent> {
-  const local = localTopics(question, previous);
+async function* replyEvents(language: string, question: string, previous: string[], signal: AbortSignal, streaming: boolean): AsyncGenerator<ChatEvent> {
   let answer: ChatReply | undefined;
   let published = false;
-  if (!usesProfile(local)) {
-    const cloud = cloudReply(locale, question, previous, signal);
+  if (!isLocale(language)) {
     try {
-      let next = await cloud.next();
-      while (!next.done) {
-        published = true;
-        if (streaming) yield { type: "text", text: next.value };
-        next = await cloud.next();
+      answer = await translatedReply(language, question, previous, signal);
+    } catch {
+      signal.throwIfAborted();
+      yield { type: "unavailable" };
+      return;
+    }
+  } else {
+    const local = localTopics(question, previous);
+    const cloud = usesProfile(local) ? undefined : cloudReply(language, question, previous, signal);
+    try {
+      if (cloud) {
+        let next = await cloud.next();
+        while (!next.done) {
+          published = true;
+          if (streaming) yield { type: "text", text: next.value };
+          next = await cloud.next();
+        }
+        answer = next.value;
       }
-      answer = next.value;
     } catch {
       // Quota, network, or incomplete model output: finish with the grounded profile reply.
       signal.throwIfAborted();
     } finally {
-      await cloud.return(undefined);
+      await cloud?.return(undefined);
     }
+    answer ??= makeReply(language, local);
   }
-  answer ??= makeReply(locale, local);
   if (streaming && !published) {
     // Profile answers are ready immediately. Reveal them in short word groups.
     const groups = answer.answer.match(/(?:\S+\s*){1,3}/gu) ?? [];
@@ -40,10 +51,10 @@ async function* replyEvents(locale: Locale, question: string, previous: string[]
   yield { type: "done", ...answer };
 }
 
-function streamReply(locale: Locale, question: string, previous: string[], requestSignal: AbortSignal) {
+function streamReply(language: string, question: string, previous: string[], requestSignal: AbortSignal) {
   const connection = new AbortController();
   const signal = AbortSignal.any([requestSignal, connection.signal]);
-  const events = replyEvents(locale, question, previous, signal, true);
+  const events = replyEvents(language, question, previous, signal, true);
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
@@ -62,6 +73,7 @@ function streamReply(locale: Locale, question: string, previous: string[], reque
   return new Response(body, {
     headers: {
       "Content-Type": streamType + "; charset=utf-8",
+      "Content-Language": language,
       "Cache-Control": "no-store, no-transform",
       "X-Accel-Buffering": "no",
       Vary: "Accept",
@@ -102,11 +114,17 @@ export async function POST(request: Request) {
       !body.question.trim() || body.question.length > 600 || !Array.isArray(body.previous) ||
       body.previous.length > 2 || !body.previous.every((q: unknown) => typeof q === "string" && q.length <= 600)) return reply({}, 400);
   const question = body.question.trim();
+  const language = replyLanguage(question, body.previous, body.locale);
   if (request.headers.get("accept")?.includes(streamType)) {
-    return streamReply(body.locale, question, body.previous, request.signal);
+    return streamReply(language, question, body.previous, request.signal);
   }
-  for await (const event of replyEvents(body.locale, question, body.previous, request.signal, false)) {
-    if (event.type === "done") return reply({ answer: event.answer, links: event.links });
+  for await (const event of replyEvents(language, question, body.previous, request.signal, false)) {
+    if (event.type === "unavailable") return reply({}, 503);
+    if (event.type === "done") {
+      const response = reply({ answer: event.answer, links: event.links });
+      response.headers.set("Content-Language", language);
+      return response;
+    }
   }
   throw new Error("Missing chat reply");
 }

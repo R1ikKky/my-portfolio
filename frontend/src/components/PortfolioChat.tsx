@@ -11,7 +11,7 @@ import { readEventData, streamType, type ChatEvent, type ChatReply } from "@/lib
 import { Button } from "./ui/button";
 import "./portfolio-chat.css";
 
-type Message = { role: "user" | "assistant"; text: string; links?: ChatReply["links"]; id: number };
+type Message = { role: "user" | "assistant"; text: string; links?: ChatReply["links"]; id: number; language?: string };
 const promptIcons = [Coins, BriefcaseBusiness, Waypoints];
 
 async function receiveReply(response: Response, append: (delta: string) => void): Promise<ChatReply> {
@@ -83,14 +83,15 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
         body: JSON.stringify({ locale, question, previous }), signal: controller.signal,
       });
       let received = "";
+      const language = response.headers.get("content-language") ?? undefined;
       const data = await receiveReply(response, delta => {
         if (request.current !== controller) return;
         received += delta;
-        setPartial({ role: "assistant", id: replyId, text: received });
+        setPartial({ role: "assistant", id: replyId, text: received, language });
       });
       if (typeof data.answer !== "string" || !Array.isArray(data.links)) throw new Error();
       if (request.current !== controller) return;
-      const turn: Message = { role: "assistant", text: data.answer, links: data.links, id: replyId };
+      const turn: Message = { role: "assistant", text: data.answer, links: data.links, id: replyId, language };
       setMessages(current => [...current, turn]);
     } catch {
       if (request.current === controller) setFailed(true);
@@ -146,7 +147,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
               })}</div>
             </div>}
             <div className="chat-messages" role="log" aria-live="polite" aria-busy={busy} aria-label={copy.title}>
-              {(partial ? [...messages, partial] : messages).map(m => <div key={m.id} className="chat-turn" data-role={m.role} data-streaming={m.id === partial?.id || undefined}>
+              {(partial ? [...messages, partial] : messages).map(m => <div key={m.id} className="chat-turn" lang={m.language} dir="auto" data-role={m.role} data-streaming={m.id === partial?.id || undefined}>
                 <span className="sr-only">{m.role === "user" ? copy.you : copy.title} — </span>
                 <p>{m.text}</p>
                 {m.links?.map(link => link.href.startsWith("/") ?
