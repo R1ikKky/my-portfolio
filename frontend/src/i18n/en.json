@@ -1,0 +1,125 @@
+{
+  "nav": {
+    "home": "home",
+    "projects": "projects",
+    "contact": "contact",
+    "menu": "main navigation",
+    "brand": "ruslan — home",
+    "github": "ruslan on github",
+    "mail": "send an email",
+    "theme": "switch theme",
+    "language": "site language",
+    "skip": "skip to content",
+    "back": "back to home"
+  },
+  "hero": {
+    "name": "ruslan",
+    "role": "backend developer",
+    "greeting": "hi, i'm",
+    "bio": "i’ve worked with node.js for over four years. i helped build an LMS for hundreds of companies and built a RAG assistant that answers questions using their training materials.",
+    "discuss": "discuss a project",
+    "projects": "view projects",
+    "portrait": "portrait of ruslan",
+    "available": "open to projects"
+  },
+  "experience": {
+    "label": "work and achievements",
+    "work": "work",
+    "achievements": "achievements",
+    "tech": "technologies",
+    "jobs": {
+      "equeo": {
+        "company": "e.queo",
+        "role": "mid-level backend developer · node.js",
+        "details": [
+          "developed learning paths, progress tracking and notifications for a corporate learning platform.",
+          "integrated 1C, SAP HR and active directory to sync employee records. designed database schemas and optimized SQL queries.",
+          "reviewed code and helped new developers get up to speed."
+        ]
+      },
+      "dataheroes": {
+        "company": "data heroes",
+        "role": "backend developer · node.js",
+        "details": [
+          "built customer segmentation and personalized messaging services for beauty salons.",
+          "connected yclients, amoCRM and 1C through a shared interface. adding another CRM no longer required changes to messaging or analytics.",
+          "moved large XLSX exports to a background queue. users could leave the dashboard and receive a download link by email."
+        ]
+      }
+    },
+    "cases": {
+      "learning": {
+        "title": "an assistant for course materials",
+        "result": "built a RAG search assistant for a corporate knowledge base. employees ask questions in their own words, and it finds relevant passages in their company’s lessons. each answer links back to the original material so they can check it in context."
+      },
+      "tenancy": {
+        "title": "data isolation for 500+ companies",
+        "result": "gave each company a separate postgres schema and automated setup, migrations and seed data. a new customer could be onboarded in minutes, and schema updates could be rolled out across tenants in sequence."
+      },
+      "delivery": {
+        "title": "whatsapp campaigns without duplicate messages",
+        "result": "built a kafka queue with per-number sending limits. transient failures were retried, while a key combining the campaign and customer IDs kept a retry from sending the same message twice."
+      },
+      "search": {
+        "title": "customer search in milliseconds",
+        "result": "salon staff can find a customer with part of a phone number, an email address or a misspelled name. trigram matching and a GIN index in postgres cut response times on large customer lists from seconds to a few milliseconds."
+      },
+      "reports": {
+        "title": "large reports in the background",
+        "result": "moved XLSX generation to a worker that reads records in batches and streams the file to S3. memory use stays bounded during large exports. users can follow progress in the dashboard or wait for the download link by email."
+      }
+    }
+  },
+  "projects": {
+    "title": "projects",
+    "ongoing": "work in progress",
+    "daily": "both sites are updated daily.",
+    "intro": "both projects are in active development. the links below open their latest live versions.",
+    "all": "all projects",
+    "status": "in progress",
+    "visit": "visit site",
+    "descriptions": {
+      "eazy-trading": "a trading simulator for futures and crypto, with candlestick replay, synchronized charts and a trade journal.",
+      "lace-beat": "a sneaker shop with a catalogue, curated collections and pricing by size."
+    }
+  },
+  "contact": {
+    "pageTitle": "get in touch",
+    "lead": "draft an email about your project or",
+    "direct": "contact me directly",
+    "directory": "where to find me",
+    "channels": "contact channels",
+    "invite": "have a project in mind",
+    "write": "write an email",
+    "labels": {
+      "email": "email",
+      "telegram": "telegram",
+      "vk": "VK",
+      "github": "github",
+      "discord": "discord"
+    }
+  },
+  "form": {
+    "title": "message",
+    "name": "name",
+    "email": "your email",
+    "message": "about the project",
+    "placeholder": "the idea, timing and any useful links",
+    "prepare": "prepare email",
+    "invalid": "enter your name and a message.",
+    "copied": "message copied.",
+    "manual": "select and copy the email text.",
+    "ready": "draft ready.",
+    "open": "open in mail app",
+    "copy": "copy text",
+    "body": "email text",
+    "subject": "project"
+  },
+  "missing": "page not found",
+  "meta": {
+    "title": "ruslan · backend developer",
+    "description": "backend developer portfolio. APIs, corporate learning and integrations with node.js.",
+    "projects": "eazytrading and lace beat are ruslan’s projects in progress.",
+    "contact": "contact ruslan by email, telegram, VK or discord."
+  }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
+import { getI18n } from "@/i18n/server";
 import Header from "@/components/Header";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
@@ -9,39 +10,29 @@ import "@fontsource-variable/lora";
 import "@fontsource-variable/lora/wght-italic.css";
 import "./globals.css";
 
-const title = "Руслан · Backend-разработчик";
-const description =
-  "Портфолио backend-разработчика. Node.js, NestJS, API и веб-сервисы на фрилансе.";
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, messages: { meta, hero } } = await getI18n();
+  return {
+    title: { default: meta.title, template: "%s · " + hero.name },
+    description: meta.description,
+    openGraph: { title: meta.title, description: meta.description, type: "website", locale, siteName: meta.title },
+    twitter: { card: "summary", title: meta.title, description: meta.description },
+  };
+}
 
-export const metadata: Metadata = {
-  title: { default: title, template: "%s · Руслан" },
-  description,
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    locale: "ru_RU",
-    siteName: title,
-  },
-  twitter: {
-    card: "summary",
-    title,
-    description,
-  },
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { locale, messages: { hero, nav } } = await getI18n();
   return (
-    <html lang="ru" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <a className="skip-link" href="#main">К содержанию</a>
-          <Header />
+          <a className="skip-link" href="#main">{nav.skip}</a>
+          <Header locale={locale} nav={nav} name={hero.name} />
           {children}
           <footer className="site-footer">
             <div className="shell footer-inner">
-              <span>© {new Date().getUTCFullYear()} Руслан</span>
-              <Link href="/#about">На главную <ArrowUp size={14} aria-hidden="true" /></Link>
+              <span>© {new Date().getUTCFullYear()} {hero.name}</span>
+              <Link href="/#about">{nav.back} <ArrowUp size={14} aria-hidden="true" /></Link>
             </div>
           </footer>
         </ThemeProvider>

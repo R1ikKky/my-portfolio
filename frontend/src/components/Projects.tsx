@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Messages } from "@/i18n/server";
 import Image from "next/image";
 import Link from "next/link";
 import { liveProjects, type LiveProject } from "@/data";
@@ -7,7 +8,9 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 
-export function ProjectCard({ project }: { project: LiveProject }) {
+type ProjectCopy = Messages["projects"];
+
+function ProjectCard({ project, copy }: { project: LiveProject; copy: ProjectCopy }) {
   const titleId = project.id + "-title";
   const descriptionId = project.id + "-description";
 
@@ -32,10 +35,10 @@ export function ProjectCard({ project }: { project: LiveProject }) {
           <h3 id={titleId}>{project.name}</h3>
           <Badge variant="status">
             <span className="status-dot" aria-hidden="true" />
-            В работе
+            {copy.status}
           </Badge>
         </div>
-        <p id={descriptionId}>{project.description}</p>
+        <p id={descriptionId}>{copy.descriptions[project.id]}</p>
         <div className="project-card-meta">
           <a
             href={project.url}
@@ -44,7 +47,7 @@ export function ProjectCard({ project }: { project: LiveProject }) {
             aria-describedby={descriptionId}
             className="project-visit group"
           >
-            Открыть сайт <span className="sr-only">{project.name}</span>
+            {copy.visit} <span className="sr-only">{project.name}</span>
             <ArrowUpRight size={16} className="arrow-out" aria-hidden="true" />
           </a>
         </div>
@@ -53,34 +56,34 @@ export function ProjectCard({ project }: { project: LiveProject }) {
   );
 }
 
-export function LiveProjectGrid() {
+export function LiveProjectGrid({ copy }: { copy: ProjectCopy }) {
   return (
     <div className="project-grid">
       {liveProjects.map((project, index) => (
         <FadeIn key={project.id} delay={index * 90} className="min-w-0">
-          <ProjectCard project={project} />
+          <ProjectCard project={project} copy={copy} />
         </FadeIn>
       ))}
     </div>
   );
 }
 
-export default function Projects() {
+export default function Projects({ copy }: { copy: ProjectCopy }) {
   return (
     <section id="projects" className="content-section shell" aria-labelledby="projects-title">
       <FadeIn className="section-heading">
         <div>
-          <h2 id="projects-title">Проекты в работе</h2>
-          <p>Оба сайта обновляются каждый день.</p>
+          <h2 id="projects-title">{copy.ongoing}</h2>
+          <p>{copy.daily}</p>
         </div>
         <Button asChild variant="ghost" className="group section-link">
           <Link href="/projects">
-            <span className="section-link-label">Все проекты</span>
+            <span className="section-link-label">{copy.all}</span>
             <ArrowRight size={16} className="arrow-right" aria-hidden="true" />
           </Link>
         </Button>
       </FadeIn>
-      <LiveProjectGrid />
+      <LiveProjectGrid copy={copy} />
     </section>
   );
 }

@@ -5,23 +5,31 @@ import { cn } from "@/lib/utils";
 
 export default function FadeIn({
   children,
+  as: Element = "div",
   className,
   delay = 0,
 }: {
   children: ReactNode;
+  as?: "div" | "li";
   className?: string;
   delay?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (
       !element ||
       !("IntersectionObserver" in window) ||
-      element.getBoundingClientRect().top < window.innerHeight ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
+      return;
+    }
+
+    const bounds = element.getBoundingClientRect();
+    if (bounds.bottom <= 0) return;
+    if (bounds.top < window.innerHeight) {
+      element.dataset.reveal = "visible";
       return;
     }
 
@@ -40,12 +48,12 @@ export default function FadeIn({
   }, []);
 
   return (
-    <div
-      ref={ref}
+    <Element
+      ref={(node: HTMLElement | null) => { ref.current = node; }}
       className={cn("reveal", className)}
       style={{ "--reveal-delay": delay + "ms" } as CSSProperties}
     >
       {children}
-    </div>
+    </Element>
   );
 }
