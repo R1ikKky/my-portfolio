@@ -8,6 +8,7 @@ export const personalInfo = {
   telegram: "https://t.me/Nester2553",
   vk: "https://vk.com/russtik01",
   discord: "ricksunchesa_60192",
+  discordUrl: "https://discord.com/users/1292186825229729955",
 };
 
 export const techGroups = [

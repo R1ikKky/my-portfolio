@@ -4,7 +4,7 @@
 
 ## Деплой в Dokploy
 
-Создайте сервис **Docker Compose** с источником `R1ikKky/my-portfolio`, веткой `main` и значением **Compose Path** `./compose.yaml`. Этот файл собирает standalone-образ Next.js с публичным адресом `https://ruslan-portfolio.ru` и открывает порт `3000` внутри сети Docker. Маршрут и сертификат настраиваются в Dokploy через **Domains**.
+Создайте сервис **Docker Compose** с источником `R1ikKky/my-portfolio`, веткой `main` и значением **Compose Path** `./compose.yaml`. Этот файл собирает standalone-образ Next.js с публичным адресом `https://ruslan-portfolio.ru`. Next.js слушает порт `3300` внутри контейнера. Маршрут и сертификат настраиваются в Dokploy через **Domains**.
 
 В DNS домена запись `A @` должна указывать на публичный IPv4 сервера с Dokploy. Порты TCP `80` и `443` должны быть доступны на сервере для Traefik и выдачи сертификата.
 
@@ -15,7 +15,7 @@
 | Path | `/` |
 | Internal Path | `/` |
 | Strip Path | Выкл. |
-| Container Port | `3000` |
+| Container Port | `3300` |
 | Custom Entrypoint | Выкл. |
 | HTTPS | Вкл. |
 | Certificate Provider | Let's Encrypt |

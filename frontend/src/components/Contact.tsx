@@ -37,7 +37,7 @@ export function ContactChannels({ className }: { className?: string }) {
           </li>
         );
       })}
-      <li><DiscordContact username={personalInfo.discord} /></li>
+      <li><DiscordContact username={personalInfo.discord} href={personalInfo.discordUrl} /></li>
     </ul>
   );
 }

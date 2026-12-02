@@ -425,8 +425,7 @@ a:focus-visible {
   @apply flex min-h-[61px] min-w-0 items-center gap-2.5 rounded-lg px-1 py-2 transition-colors;
 }
 
-a.contact-link:hover,
-.discord-contact:has(button:hover) {
+a.contact-link:hover {
   @apply bg-muted/70;
 }
 
