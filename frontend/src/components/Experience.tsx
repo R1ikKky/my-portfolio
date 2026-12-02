@@ -18,7 +18,7 @@ export default function Experience({ copy, locale }: { copy: Messages["experienc
   const format = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
   const month = (iso: string) => format.format(new Date(iso + "-01T00:00:00Z")).toLocaleLowerCase(locale);
   return (
-    <section className="experience shell" aria-labelledby="experience-title">
+    <section id="experience" className="experience shell" aria-labelledby="experience-title">
       <h2 className="sr-only" id="experience-title">{copy.label}</h2>
       <Tabs defaultValue="work">
         <TabsList aria-labelledby="experience-title">

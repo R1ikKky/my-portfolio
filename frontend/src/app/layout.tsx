@@ -4,6 +4,8 @@ import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { getI18n } from "@/i18n/server";
 import Header from "@/components/Header";
+import PortfolioChat from "@/components/PortfolioChat";
+import { cloudEnabled } from "@/lib/chat/cloud";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/nunito/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono";
@@ -26,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { locale, messages: { hero, nav } } = await getI18n();
+  const { locale, messages: { hero, nav, chat } } = await getI18n();
   return (
     <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="antialiased">
@@ -40,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/#about">{nav.back} <ArrowUp size={14} aria-hidden="true" /></Link>
             </div>
           </footer>
+          <PortfolioChat copy={chat} locale={locale} cloud={cloudEnabled()} />
         </ThemeProvider>
       </body>
     </html>

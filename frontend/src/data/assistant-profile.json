@@ -1,0 +1,14 @@
+{
+  "ru": {
+    "salary": "зарплатную вилку лучше обсудить с русланом в telegram. пришлите диапазон по вакансии, валюту и укажите, это сумма до или после налогов.",
+    "work": "профиль руслана — backend на node.js и nestjs. если у вас есть вакансия, пришлите задачи команды, формат работы и условия. график, локацию и дату выхода лучше согласовать напрямую.",
+    "freelance": "руслан открыт к фриланс-заказам. можно обратиться с разработкой API, интеграциями или задачей по базам данных. для первого разговора достаточно описать результат, текущее состояние проекта и желаемый срок.",
+    "rates": "публичной ставки за час или минимального бюджета пока нет. для оценки пришлите руслану объём работы, сроки и ориентир по бюджету в telegram."
+  },
+  "en": {
+    "salary": "discuss the salary range with ruslan on telegram. include the range for the role, the currency, and whether the figure is before or after tax.",
+    "work": "ruslan’s background is backend engineering with node.js and nestjs. for a role, send the team’s responsibilities, working arrangement and terms. confirm location, hours and a start date directly with him.",
+    "freelance": "ruslan is open to freelance projects. his experience includes APIs, integrations and databases. share the outcome you need, what already exists and your target date.",
+    "rates": "ruslan hasn’t published an hourly rate or minimum budget. for an estimate, send the scope, target date and budget to him on telegram."
+  }
+}

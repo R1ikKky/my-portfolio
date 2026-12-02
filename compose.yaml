@@ -6,6 +6,10 @@ services:
         SITE_URL: "${SITE_URL:-https://ruslan-portfolio.ru}"
     expose:
       - "3300"
+    environment:
+      CF_AI_ACCOUNT_ID: "${CF_AI_ACCOUNT_ID:-}"
+      CF_AI_TOKEN: "${CF_AI_TOKEN:-}"
+      CF_AI_MODEL: "${CF_AI_MODEL:-@cf/google/gemma-4-26b-a4b-it}"
     init: true
     restart: unless-stopped
     cap_drop:
