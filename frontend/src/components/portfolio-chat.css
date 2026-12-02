@@ -92,6 +92,7 @@
   .chat-avatar { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .chat-turn[data-streaming] p::after { content: ""; display: inline-block; width: .32em; height: .85em; margin-inline-start: .16em; border-radius: 2px; vertical-align: -.04em; background: rgb(var(--accent)); }
   .chat-panel[data-state="open"] { animation: chat-open 225ms var(--ease-out) both; }
   .chat-panel[data-state="closed"] { animation: chat-open 150ms ease-in reverse both; }
   .chat-backdrop[data-state="open"] { animation: chat-shade 200ms ease-out both; }

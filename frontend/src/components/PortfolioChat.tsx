@@ -7,16 +7,29 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { personalInfo } from "@/data";
 import type { Messages } from "@/i18n/server";
 import type { Locale } from "@/i18n/settings";
+import { readEventData, streamType, type ChatEvent, type ChatReply } from "@/lib/chat/stream";
 import { Button } from "./ui/button";
 import "./portfolio-chat.css";
 
-type ReplyLink = { href: string; label: string };
-type Message = { role: "user" | "assistant"; text: string; links?: ReplyLink[]; id: number };
+type Message = { role: "user" | "assistant"; text: string; links?: ChatReply["links"]; id: number };
 const promptIcons = [Coins, BriefcaseBusiness, Waypoints];
+
+async function receiveReply(response: Response, append: (delta: string) => void): Promise<ChatReply> {
+  if (!response.ok) throw new Error("Chat request failed");
+  if (!response.headers.get("content-type")?.includes(streamType)) return response.json();
+  for await (const data of readEventData(response)) {
+    const event: ChatEvent = JSON.parse(data);
+    if (event.type === "text" && typeof event.text === "string") append(event.text);
+    else if (event.type === "done") return event;
+    else throw new Error("Invalid chat event");
+  }
+  throw new Error("Chat stream ended before completion");
+}
 
 export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [partial, setPartial] = useState<Message | null>(null);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -24,10 +37,14 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
   const sequence = useRef(0);
   const request = useRef<AbortController | null>(null);
   const log = useRef<HTMLDivElement>(null);
+  const followLatest = useRef(true);
   const input = useRef<HTMLTextAreaElement>(null);
   const close = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => () => {
+    request.current?.abort();
+    request.current = null;
+  }, []);
   useEffect(() => {
     const view = window.visualViewport;
     if (!open || !view) return;
@@ -40,15 +57,16 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
     return () => { view.removeEventListener("resize", fit); view.removeEventListener("scroll", fit); };
   }, [open]);
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, open, busy, failed, viewport.height]);
+    if (log.current && followLatest.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [messages, partial, open, busy, failed, viewport.height]);
 
   async function send(text: string, retry = false) {
     const question = text.trim();
     if (!question || question.length > 600 || request.current) return;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 15000);
+    const timer = window.setTimeout(() => controller.abort(), 30000);
     request.current = controller;
+    followLatest.current = true;
     setFailed(false);
     setBusy(true);
     const history = retry ? messages.slice(0, -1) : messages;
@@ -57,30 +75,35 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
       setMessages([...history.slice(-39), turn]);
       setDraft("");
     }
+    const replyId = ++sequence.current;
     try {
       const previous = history.filter(m => m.role === "user").slice(-2).map(m => m.text);
       const response = await fetch("/api/chat", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json", Accept: streamType },
         body: JSON.stringify({ locale, question, previous }), signal: controller.signal,
       });
-      if (!response.ok) throw new Error();
-      const data = await response.json();
+      let received = "";
+      const data = await receiveReply(response, delta => {
+        if (request.current !== controller) return;
+        received += delta;
+        setPartial({ role: "assistant", id: replyId, text: received });
+      });
       if (typeof data.answer !== "string" || !Array.isArray(data.links)) throw new Error();
       if (request.current !== controller) return;
-      const turn: Message = { role: "assistant", text: data.answer, links: data.links, id: ++sequence.current };
+      const turn: Message = { role: "assistant", text: data.answer, links: data.links, id: replyId };
       setMessages(current => [...current, turn]);
     } catch {
       if (request.current === controller) setFailed(true);
     } finally {
       window.clearTimeout(timer);
-      if (request.current === controller) { request.current = null; setBusy(false); }
+      if (request.current === controller) { request.current = null; setPartial(null); setBusy(false); }
     }
   }
 
   function reset() {
     request.current?.abort();
     request.current = null;
-    setBusy(false); setMessages([]); setFailed(false); setDraft("");
+    setBusy(false); setMessages([]); setPartial(null); setFailed(false); setDraft("");
     input.current?.focus();
   }
   function submit(e: FormEvent) { e.preventDefault(); void send(draft); }
@@ -108,7 +131,10 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
             </Button>}
             <Dialog.Close asChild><Button ref={close} variant="ghost" size="icon" className="chat-icon" aria-label={copy.close}><X size={19} aria-hidden="true" /></Button></Dialog.Close>
           </div>
-          <div className="chat-scroll" ref={log}>
+          <div className="chat-scroll" ref={log} onScroll={event => {
+            const el = event.currentTarget;
+            followLatest.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+          }}>
             {messages.length === 0 && <div className="chat-intro">
               <MessagesSquare size={25} className="chat-intro-icon" aria-hidden="true" />
               <h3>{copy.intro}</h3><p>{copy.lead}</p>
@@ -119,8 +145,8 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
                 </button>;
               })}</div>
             </div>}
-            <div className="chat-messages" role="log" aria-live="polite" aria-label={copy.title}>
-              {messages.map(m => <div key={m.id} className="chat-turn" data-role={m.role}>
+            <div className="chat-messages" role="log" aria-live="polite" aria-busy={busy} aria-label={copy.title}>
+              {(partial ? [...messages, partial] : messages).map(m => <div key={m.id} className="chat-turn" data-role={m.role} data-streaming={m.id === partial?.id || undefined}>
                 <span className="sr-only">{m.role === "user" ? copy.you : copy.title} — </span>
                 <p>{m.text}</p>
                 {m.links?.map(link => link.href.startsWith("/") ?
@@ -128,7 +154,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
                   <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={13} aria-hidden="true" /></a>)}
               </div>)}
             </div>
-            {busy && <div className="chat-typing" role="status"><span className="sr-only">{copy.thinking}</span><i /><i /><i /></div>}
+            {busy && !partial && <div className="chat-typing" role="status"><span className="sr-only">{copy.thinking}</span><i /><i /><i /></div>}
             {failed && <div className="chat-failure" role="status">{copy.error} <button type="button" onClick={() => void send(messages.at(-1)?.text ?? "", true)}>{copy.retry}</button></div>}
           </div>
           <div className="chat-foot">
