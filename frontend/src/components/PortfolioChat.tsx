@@ -61,7 +61,7 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
   }, [open]);
   useEffect(() => {
     if (log.current && followLatest.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, partial, open, expanded, busy, failed, viewport.height]);
+  }, [messages, partial, open, expanded, busy, failed, draft, viewport.height]);
 
   async function send(text: string, retry = false) {
     const question = text.trim();
@@ -175,11 +175,14 @@ export default function PortfolioChat({ copy, locale }: { copy: Messages["chat"]
           </div>
           <div className="chat-foot">
             <form onSubmit={submit} className="chat-composer">
-              <textarea rows={2} ref={input} aria-label={copy.placeholder} placeholder={copy.placeholder} maxLength={600} value={draft}
-                onChange={e => setDraft(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(draft); }
-                }} />
+              <div className="chat-input">
+                <span aria-hidden="true" className="chat-input-measure">{draft}{" "}</span>
+                <textarea rows={2} ref={input} aria-label={copy.placeholder} placeholder={copy.placeholder} maxLength={600} value={draft}
+                  onChange={e => setDraft(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(draft); }
+                  }} />
+              </div>
               <Button type="submit" size="icon" className="chat-send" disabled={!draft.trim() || busy} aria-label={copy.send}><ArrowUp size={18} aria-hidden="true" /></Button>
             </form>
             <a className="chat-human" href={personalInfo.telegram} target="_blank" rel="noopener noreferrer">{copy.human}<ArrowUpRight size={13} aria-hidden="true" /></a>
