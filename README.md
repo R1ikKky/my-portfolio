@@ -59,4 +59,4 @@ npm start
 
 Контакты, стек и список проектов находятся в `frontend/src/data/index.ts`. Превью сайтов лежат в `frontend/public/images`, а ссылки в карточках открывают текущие версии проектов. Шрифты собираются вместе с приложением.
 
-Чтобы добавить портрет, сохраните фото в `frontend/public/images/portrait.webp`, укажите `portrait: "/images/portrait.webp"` в `personalInfo` и пересоберите сайт.
+Чтобы обновить портрет, замените `frontend/public/images/portrait.webp` и пересоберите сайт.

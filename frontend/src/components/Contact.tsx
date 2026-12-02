@@ -44,12 +44,12 @@ export function ContactChannels({ className }: { className?: string }) {
 
 export default function Contact() {
   return (
-    <section id="contact" className="content-section shell" aria-labelledby="contact-title">
+    <section id="contact" className="content-section shell contact-invite" aria-labelledby="contact-title">
       <FadeIn className="section-heading">
-        <h2 id="contact-title">Контакты</h2>
+        <h2 id="contact-title">Обсудим проект<span className="text-accent">?</span></h2>
         <Button asChild variant="outline" className="group">
           <Link href="/contact">
-            Написать <ArrowRight size={16} className="arrow-right" aria-hidden="true" />
+            Написать письмо <ArrowRight size={16} className="arrow-right" aria-hidden="true" />
           </Link>
         </Button>
       </FadeIn>

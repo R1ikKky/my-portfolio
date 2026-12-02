@@ -15,7 +15,7 @@ export default function ContactPage() {
     <main id="main" tabIndex={-1} className="shell interior-page">
       <div className="page-heading">
         <h1 className="display-title">Связаться со мной<span className="text-accent">.</span></h1>
-        <p>Расскажите о проекте в форме или <a href="#contact-directory">напишите напрямую</a>.</p>
+        <p>Подготовьте письмо о проекте или <a href="#contact-directory">напишите напрямую</a>.</p>
       </div>
 
       <div className="contact-layout">

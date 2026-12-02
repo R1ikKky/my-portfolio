@@ -13,8 +13,8 @@ export default function Home() {
   return (
     <main id="main" tabIndex={-1}>
       <Hero />
-      <TechStack />
       <Projects />
+      <TechStack />
       <Contact />
     </main>
   );

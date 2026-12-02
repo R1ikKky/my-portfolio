@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/lora";
+import "@fontsource-variable/lora/wght-italic.css";
 import "./globals.css";
 
 const title = "Руслан · Backend-разработчик";

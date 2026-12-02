@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import FadeIn from "@/components/FadeIn";
 import { LiveProjectGrid } from "@/components/Projects";
 import { canonicalPath } from "@/lib/site";
 
@@ -14,15 +13,10 @@ export default function ProjectsPage() {
     <main id="main" tabIndex={-1} className="shell interior-page">
       <div className="page-heading">
         <h1 className="display-title">Проекты<span className="text-accent">.</span></h1>
+        <p>Оба проекта в работе. По ссылкам в карточках — версии, которые обновляются каждый день.</p>
       </div>
 
-      <section aria-labelledby="live-projects-title">
-        <FadeIn className="section-heading">
-          <div>
-            <h2 id="live-projects-title">В работе</h2>
-            <p>Оба сайта обновляются каждый день.</p>
-          </div>
-        </FadeIn>
+      <section aria-label="Проекты в работе">
         <LiveProjectGrid />
       </section>
     </main>

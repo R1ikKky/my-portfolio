@@ -11,13 +11,15 @@ const techIcons = {
 
 export default function TechStack() {
   return (
-    <section id="stack" className="profile shell" aria-labelledby="profile-title">
-      <h2 id="profile-title" className="sr-only">Задачи и стек</h2>
+    <section id="stack" className="content-section profile shell" aria-labelledby="profile-title">
       <Tabs defaultValue="work">
-        <TabsList aria-label="Задачи и стек">
-          <TabsTrigger value="work"><Braces size={16} aria-hidden="true" /> Чем занимаюсь</TabsTrigger>
-          <TabsTrigger value="stack"><Layers3 size={16} aria-hidden="true" /> Стек</TabsTrigger>
-        </TabsList>
+        <div className="section-heading">
+          <h2 id="profile-title">Задачи и стек</h2>
+          <TabsList aria-label="Задачи и стек">
+            <TabsTrigger value="work"><Braces size={16} aria-hidden="true" /> Чем занимаюсь</TabsTrigger>
+            <TabsTrigger value="stack"><Layers3 size={16} aria-hidden="true" /> Стек</TabsTrigger>
+          </TabsList>
+        </div>
 
         <TabsContent value="work" className="profile-panel">
           <ul className="profile-timeline">

@@ -12,23 +12,26 @@ export function ProjectCard({ project }: { project: LiveProject }) {
   const descriptionId = project.id + "-description";
 
   return (
-    <Card className="project-card" aria-labelledby={titleId}>
-      <div className="project-preview">
-        <div className="preview-image">
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            sizes="(max-width: 639px) 90vw, (max-width: 1040px) 44vw, 450px"
-            className="object-cover object-top"
-          />
+    <Card className="project-card" aria-labelledby={titleId} data-project={project.id}>
+      <div className="project-preview" aria-hidden="true">
+        <div className="preview-window">
+          <div className="preview-toolbar"><i /><span>{project.domain}</span></div>
+          <div className="preview-image">
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="(max-width: 639px) 82vw, (max-width: 1080px) 41vw, 432px"
+              className="object-cover object-top"
+            />
+          </div>
         </div>
       </div>
       <div className="project-card-copy">
         <div className="project-card-title">
           <h3 id={titleId}>{project.name}</h3>
           <Badge variant="status">
-            <span className="status-dot status-dot-static" aria-hidden="true" />
+            <span className="status-dot" aria-hidden="true" />
             В работе
           </Badge>
         </div>
@@ -44,7 +47,6 @@ export function ProjectCard({ project }: { project: LiveProject }) {
             Открыть сайт <span className="sr-only">{project.name}</span>
             <ArrowUpRight size={16} className="arrow-out" aria-hidden="true" />
           </a>
-          <span className="project-domain">{project.domain}</span>
         </div>
       </div>
     </Card>
@@ -73,7 +75,8 @@ export default function Projects() {
         </div>
         <Button asChild variant="ghost" className="group section-link">
           <Link href="/projects">
-            Все проекты <ArrowRight size={16} className="arrow-right" aria-hidden="true" />
+            <span className="section-link-label">Все проекты</span>
+            <ArrowRight size={16} className="arrow-right" aria-hidden="true" />
           </Link>
         </Button>
       </FadeIn>

@@ -1,9 +1,9 @@
 export const personalInfo = {
   name: "Руслан",
   role: "Backend-разработчик",
-  bio: "Делаю API, интеграции и веб-сервисы на Node.js и NestJS. Беру проекты от схемы данных до запуска.",
+  bio: "Проектирую API на Node.js и NestJS, связываю сервисы и базы данных. Беру на себя разработку от первой схемы до запуска.",
   email: "ruslan.tomchuk.g@gmail.com",
-  portrait: null as string | null,
+  portrait: "/images/portrait.webp",
   github: "https://github.com/R1ikKky",
   telegram: "https://t.me/Nester2553",
   vk: "https://vk.com/russtik01",
