@@ -2,15 +2,36 @@
 
 Сайт-визитка backend-разработчика на Next.js. На главной собраны проекты в работе, стек и способы связи. На странице `/contact` можно подготовить черновик письма для своего почтового приложения.
 
-## Запуск через Docker
+## Деплой в Dokploy
 
-Из корня репозитория:
+Создайте сервис **Docker Compose** с источником `R1ikKky/my-portfolio`, веткой `main` и значением **Compose Path** `./compose.yaml`. Этот файл собирает standalone-образ Next.js с публичным адресом `https://ruslan-portfolio.ru` и открывает порт `3000` внутри сети Docker. Маршрут и сертификат настраиваются в Dokploy через **Domains**.
+
+В DNS домена запись `A @` должна указывать на публичный IPv4 сервера с Dokploy. Порты TCP `80` и `443` должны быть доступны на сервере для Traefik и выдачи сертификата.
+
+| Поле в Domains | Значение |
+| --- | --- |
+| Service Name | `frontend` |
+| Host | `ruslan-portfolio.ru` |
+| Path | `/` |
+| Internal Path | `/` |
+| Strip Path | Выкл. |
+| Container Port | `3000` |
+| Custom Entrypoint | Выкл. |
+| HTTPS | Вкл. |
+| Certificate Provider | Let's Encrypt |
+| Middlewares | Оставьте пустым |
+
+После сохранения домена нажмите **Deploy** или **Redeploy**. Проверьте [главную](https://ruslan-portfolio.ru/), [проекты](https://ruslan-portfolio.ru/projects), [контакты](https://ruslan-portfolio.ru/contact) и [sitemap](https://ruslan-portfolio.ru/sitemap.xml). Публичные URL в canonical, sitemap и robots формируются во время сборки. Если адрес изменится, задайте новый `SITE_URL` в Environment у сервиса и пересоберите образ.
+
+## Локальный запуск через Docker
+
+Запустите из корня репозитория.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-По умолчанию сайт доступен на [localhost:3000](http://localhost:3000). Compose собирает standalone-образ Next.js и проверяет, что главная страница отвечает. Для публичного запуска с HTTPS направьте обратный прокси на адрес, указанный в Compose.
+По умолчанию сайт доступен на [localhost:3000](http://localhost:3000). Compose подхватывает `compose.override.yaml`, публикует порт на локальном интерфейсе и проверяет, что главная страница отвечает.
 
 Настройки можно задать в `.env` в корне:
 
@@ -19,8 +40,6 @@ docker compose up -d --build --wait
 | `SITE_URL` | Публичный HTTPS-адрес сайта без пути. Используется при сборке для canonical и sitemap. | Пусто |
 | `PORTFOLIO_HOST` | Адрес, на котором Docker публикует порт. | `127.0.0.1` |
 | `PORTFOLIO_PORT` | Порт сайта на хосте. | `3000` |
-
-После изменения `SITE_URL` запустите сборку образа заново.
 
 ## Разработка
 
